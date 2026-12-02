@@ -1,0 +1,79 @@
+# VoltEdge Warranty Claims & Service Operations — Roadmap
+
+Business problem: VoltEdge Appliances pays for invalid warranty repairs (~8% leak), misses repair SLAs,
+sends technicians without parts, and cannot spot defective product batches. This platform fixes that.
+
+Each phase ends with: code merged via PR, tests passing in CI, and one "interview story" written in `docs/stories.md`.
+
+---
+
+## Phase 0 — Setup (Week 1)
+- [x] SFDX project skeleton, git repo
+- [ ] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
+- [ ] Create GitHub repo, push `main`, protect branch (PR required)
+- [ ] Create scratch org: `sf org create scratch -f config/project-scratch-def.json -a voltedge -d -y 30`
+- [ ] Supabase project created (ERP mock) — tables come in Phase 5
+- [ ] Write user stories + ERD in `docs/` (draw.io or Lucid)
+
+## Phase 1 — Data model & security (Week 2)
+Objects: `Product_Model__c`, `Registered_Product__c`, `Warranty_Policy__c`, `Claim__c`, `Service_Center__c`,
+`Technician__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction), `Reimbursement__c`,
+`Error_Log__c`, `Integration_Log__c`.
+- [ ] Fields, relationships (justify master-detail vs lookup in `docs/decisions.md`), record types
+- [ ] OWD: Claim/Work Order **Private**; role hierarchy; permission sets (Agent, Service Center Manager, Technician, Finance)
+- [ ] Custom Metadata: `Warranty_Rule__mdt`, `SLA_Setting__mdt`
+- [ ] Seed data plan (`data/` + `sf data import tree`)
+
+## Phase 2 — Apex foundation (Week 2–3)
+- [ ] Trigger handler framework (one trigger per object, recursion guard, bypass via Custom Permission)
+- [ ] `ErrorLogger` service + custom exceptions
+- [ ] `TestDataFactory`
+- [ ] CI: GitHub Actions — validate deploy to scratch org + run Apex tests + Code Analyzer on every PR
+
+## Phase 3 — Warranty eligibility engine (Week 3)
+- [ ] On Claim insert: serial valid? in warranty? exclusions? duplicate within 30 days?
+- [ ] Rules read from `Warranty_Rule__mdt`; result: Auto-Approved / Needs Review / Rejected
+- [ ] Bulk tests (200 records), negative tests, `System.runAs`
+
+## Phase 4 — Assignment & SLA (Week 4)
+- [ ] Assign nearest Service Center by region with capacity (aggregate SOQL on open workload)
+- [ ] SLA due date from `SLA_Setting__mdt`
+- [ ] Hourly Scheduled Batch: escalate breaches, notify managers
+- [ ] Queueable for heavy reassignment
+
+## Phase 5 — ERP integration with Supabase (Week 5–6)
+- [ ] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref`
+- [ ] Outbound: Named Credential + External Credential → stock check, place order
+- [ ] Inbound: `@RestResource` `/erp/shipment`, Connected App with OAuth Client Credentials
+- [ ] Supabase Edge Function / DB webhook calls Salesforce on shipment update
+- [ ] Retry with Queueable, log to `Integration_Log__c`, idempotent upsert
+- [ ] `HttpCalloutMock` tests incl. failure + timeout
+
+## Phase 6 — Dispatch console LWC (Week 7–8)
+- [ ] Unassigned work orders, technician workload, parts status panels
+- [ ] Assign technician; LMS between panels; Platform Event for live refresh (`lightning/empApi`)
+- [ ] Loading/error states, Jest tests
+
+## Phase 7 — Experience Cloud portals (Week 9)
+- [ ] Customer portal: register product, raise claim, upload invoice/photos
+- [ ] Partner portal: service center sees only its claims
+- [ ] Apex managed sharing on reassignment (`Claim__Share`), sharing sets, guest user locked down
+
+## Phase 8 — Reimbursement & approvals (Week 10)
+- [ ] Record-triggered flow: auto-approve under threshold
+- [ ] Multi-step approval process (Regional Manager → Finance)
+- [ ] Screen flow: customer accepts paid repair quote
+- [ ] Document "why Flow here, Apex there" in `docs/decisions.md`
+
+## Phase 9 — Defect detection & analytics (Week 10)
+- [ ] Nightly `Database.Stateful` batch: failure rate per model/batch → Quality Alert + Platform Event
+- [ ] Reports & dashboards: SLA compliance, cost per claim, top failing models, center performance
+
+## Phase 10 — Notifications (Week 11)
+- [ ] Email templates, custom notifications on assignment/escalation
+
+## Phase 11 — Hardening & portfolio (Week 11–12)
+- [ ] Bulk/LDV test pass, Code Analyzer clean, coverage > 85% with real assertions
+- [ ] README: problem → solution → architecture diagram → ERD → decisions → setup steps
+- [ ] 5–7 min demo video, read-only demo user in a Developer Edition org
+- [ ] LinkedIn/blog post
