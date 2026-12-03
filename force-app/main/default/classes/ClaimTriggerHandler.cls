@@ -1,6 +1,14 @@
 public inherited sharing class ClaimTriggerHandler extends TriggerHandler {
+  private static final Set<String> PORTAL_USER_TYPES = new Set<String>{
+    'CspLitePortal',
+    'PowerCustomerSuccess',
+    'CustomerSuccess',
+    'PowerPartner'
+  };
+
   protected override void beforeInsert(List<SObject> newRecords) {
     List<Claim__c> claims = (List<Claim__c>) newRecords;
+    ownPortalClaimsByIntakeQueue(claims);
     ClaimEligibilityService.evaluate(claims);
     onApproved(newlyApproved(claims, null));
   }
@@ -35,6 +43,25 @@ public inherited sharing class ClaimTriggerHandler extends TriggerHandler {
       (List<Claim__c>) newRecords.values(),
       (Map<Id, Claim__c>) oldRecords
     );
+  }
+
+  // A claim raised in the portal would be owned by the customer, a high-volume portal user. Records with such an owner
+  // can't take Apex sharing: the center's Claim__Share fails with INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, whoever
+  // inserts it. So the support team's queue owns them; the customer keeps access through the sharing set.
+  private static void ownPortalClaimsByIntakeQueue(List<Claim__c> claims) {
+    if (!PORTAL_USER_TYPES.contains(UserInfo.getUserType())) {
+      return;
+    }
+    Id intakeQueue = [
+      SELECT Id
+      FROM Group
+      WHERE Type = 'Queue' AND DeveloperName = 'Claim_Intake'
+      WITH SYSTEM_MODE
+    ]
+    .Id;
+    for (Claim__c c : claims) {
+      c.OwnerId = intakeQueue;
+    }
   }
 
   private static List<Claim__c> newlyApproved(

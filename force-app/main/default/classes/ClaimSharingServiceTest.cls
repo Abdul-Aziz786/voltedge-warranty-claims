@@ -238,4 +238,61 @@ private class ClaimSharingServiceTest {
       'without access to the customer\'s asset or account'
     );
   }
+
+  @IsTest
+  static void customerRaisesClaim_centerGetsAccess() {
+    // Raised in the portal: the intake queue owns it, and the share is written after commit by the event trigger.
+    Id customerId = [
+      SELECT Id
+      FROM Account
+      WHERE IsPersonAccount = TRUE
+      LIMIT 1
+    ]
+    .Id;
+    User customer = TestDataFactory.customerUser(
+      customerId,
+      new List<String>{ 'VoltEdge_Customer_Portal' }
+    );
+    Id productId = [SELECT Id FROM Product2 LIMIT 1].Id;
+    Asset unit = TestDataFactory.asset(customerId, productId, Date.today());
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      insert unit; // own runAs block: avoids mixed DML after the user insert
+    }
+    Test.startTest();
+    System.runAs(customer) {
+      // Only the fields the portal form sets (raiseClaim).
+      insert new Claim__c(
+        Customer__c = customerId,
+        Asset__c = unit.Id,
+        Fault_Category__c = 'Not Cooling',
+        Postal_Code__c = '600001'
+      );
+    }
+    Test.stopTest();
+    Test.getEventBus().deliver(); // Claim_Share_Request__e -> ClaimShareRequestTrigger
+    Claim__c claim = [SELECT Service_Center__c, OwnerId FROM Claim__c];
+    Assert.areEqual(center('North Partner'), claim.Service_Center__c, 'Routed');
+    Assert.areEqual(
+      [
+        SELECT Id
+        FROM Group
+        WHERE Type = 'Queue' AND DeveloperName = 'Claim_Intake'
+      ]
+      .Id,
+      claim.OwnerId,
+      'Owned by the intake queue'
+    );
+    Assert.areEqual(
+      1,
+      visibleClaims('North Partner'),
+      'A claim the customer raised reaches the center too'
+    );
+    System.runAs(customer) {
+      Assert.areEqual(
+        1,
+        CustomerPortalController.getMyClaims().size(),
+        'Customer still sees it (sharing set)'
+      );
+    }
+  }
 }

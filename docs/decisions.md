@@ -228,10 +228,24 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
 ### Tests and live check (2026-12-03)
 
 - `ReimbursementApprovalTest` (9, runs as a partner user, answers both approval steps), `PaidRepairQuoteServiceTest` (8).
-  Full suite 116 tests, 94% coverage.
+  Full suite 117 tests, 93% coverage.
 - Live: a Chennai work order billed at 2,000 → Auto-Approved; at 7,500 → Pending Approval with the Regional Service
   Managers queue. The quote screen showed on Anita Desai's portal home for CLM-000010 (3,500).
-- **Open bug found (Phase 7 code)**: when a _portal customer's_ save assigns a claim to a center that has partner users
-  (accepting a quote, or raising an in-warranty claim), `ClaimSharingService` fails inserting the `Claim__Share`
-  (INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY), even as `insert as system`. Earlier tests missed it: customer-run tests
-  used centers without partner users. Not fixed yet — the fix belongs in the owner-written sharing service.
+- **Bug found and fixed: portal saves couldn't share claims (Phase 7 code)**. When a portal customer's save routed a claim
+  to a center with partner users (accepting a quote, raising an in-warranty claim), the `Claim__Share` insert failed with
+  INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY, even as `insert as system`. Earlier tests missed it: customer-run tests
+  used centers without partner users. A throwaway probe test separated two causes, and both had to go:
+  1. **Owner**: a claim owned by a high-volume portal user can't take the share, whoever inserts it (it failed as admin
+     too). `ClaimTriggerHandler` now gives portal-raised claims to the **`Claim_Intake` queue** (support agents); the
+     customer keeps access through the sharing set. `scripts/apex/portal-claims-to-intake.apex` moved the one existing
+     customer-owned claim.
+  2. **Running user**: even on a queue-owned claim, the insert fails inside the customer's transaction. Portal-user
+     transactions now publish **`Claim_Share_Request__e`** (after commit); `ClaimShareRequestTrigger` re-shares those
+     claims to their current center as the Automated Process user. The customer and partner permission sets need
+     Create on the event — without it `EventBus.publish` fails quietly (it returns an error, it doesn't throw), so the
+     service logs a failed publish through `ErrorLogger` instead of failing the customer's save.
+     Contract: `ClaimSharingServiceTest.customerRaisesClaim_centerGetsAccess`. Live: Anita accepted the CLM-000010 quote in
+     the portal → Assigned to Chennai Cool Repairs, work order opened, Edit share to the Chennai partner group.
+- **Prettier gotcha**: `@prettier/plugin-xml` formatted the text of a permission set's `<flow>` tag as embedded code
+  (Flow, the JavaScript type checker) and turned `Accept_Paid_Repair_Quote` into `Accept_Paid_Repair_Quote;` on commit,
+  which broke the next deploy. `.prettierrc` now sets `embeddedLanguageFormatting: off` for XML.

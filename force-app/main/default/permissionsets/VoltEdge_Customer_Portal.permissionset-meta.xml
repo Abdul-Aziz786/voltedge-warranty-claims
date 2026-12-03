@@ -4,9 +4,7 @@
   >Portal customers: register their appliances and raise claims on them. Record access comes from sharing sets.</description>
     <flowAccesses>
         <enabled>true</enabled>
-        <flow>
-Accept_Paid_Repair_Quote;
-    </flow>
+        <flow>Accept_Paid_Repair_Quote</flow>
     </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>VoltEdge Customer Portal</label>
@@ -108,6 +106,15 @@ Accept_Paid_Repair_Quote;
         <field>Claim__c.Status__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Claim_Share_Request__e</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>

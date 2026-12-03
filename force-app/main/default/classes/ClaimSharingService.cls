@@ -10,13 +10,27 @@
  * role that is not linked to the account.
  *
  * Contract: ClaimSharingServiceTest. Called from ClaimTriggerHandler after insert and after update.
+ * Portal users: a share can't be inserted in a portal user's transaction (raising a claim, accepting a paid repair quote),
+ * even as system (INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY). Those publish Claim_Share_Request__e instead, and
+ * ClaimShareRequestTrigger shares the claims to their current center as the Automated Process user after commit. A claim
+ * owned by a high-volume portal user can't take the share at all, whoever inserts it, so ClaimTriggerHandler gives
+ * portal-raised claims to the Claim_Intake queue.
+ *
  * Not covered here: claims assigned before a center had any partner user (no role to share with yet) — they need a
- * recalculation run once the center goes live on the portal.
+ * recalculation run once the center goes live on the portal (scripts/apex/recalc-claim-shares.apex).
  */
 public without sharing class ClaimSharingService {
   // without sharing: it must find and replace share rows on claims the running user (often a portal customer or the
   // ERP integration user) can't see. It only ever touches rows with its own row cause.
   private static final String ROW_CAUSE = Schema.Claim__Share.RowCause.Service_Center__c;
+  // Anyone else (portal users) hands off to Claim_Share_Request__e. Automated Process runs the event trigger itself.
+  private static final Set<String> INTERNAL_USER_TYPES = new Set<String>{
+    'Standard',
+    'AutomatedProcess'
+  };
+
+  public class SharingException extends Exception {
+  }
 
   public static void syncShares(
     List<Claim__c> claims,
@@ -32,8 +46,63 @@ public without sharing class ClaimSharingService {
     if (newCenterByClaim.isEmpty()) {
       return;
     }
+    if (!INTERNAL_USER_TYPES.contains(UserInfo.getUserType())) {
+      requestShares(newCenterByClaim.keySet());
+      return;
+    }
+    replaceShares(newCenterByClaim, oldClaims != null);
+  }
 
-    if (oldClaims != null) {
+  /** ClaimShareRequestTrigger: share the requested claims to the center they have now. */
+  public static void handleRequests(List<Claim_Share_Request__e> requests) {
+    Set<Id> claimIds = new Set<Id>();
+    for (Claim_Share_Request__e r : requests) {
+      for (String claimId : r.Claim_Ids__c.split(',')) {
+        claimIds.add(Id.valueOf(claimId));
+      }
+    }
+    Map<Id, Id> centerByClaim = new Map<Id, Id>();
+    for (Claim__c c : [
+      SELECT Id, Service_Center__c
+      FROM Claim__c
+      WHERE Id IN :claimIds
+      WITH SYSTEM_MODE
+    ]) {
+      centerByClaim.put(c.Id, c.Service_Center__c);
+    }
+    try {
+      replaceShares(centerByClaim, true);
+    } catch (Exception e) {
+      ErrorLogger.log('ClaimSharingService', 'handleRequests', e, null);
+      throw e; // also shows in the event subscriber's errors
+    }
+  }
+
+  private static void requestShares(Set<Id> claimIds) {
+    Database.SaveResult published = EventBus.publish(
+      new Claim_Share_Request__e(
+        Claim_Ids__c = String.join(new List<Id>(claimIds), ',')
+      )
+    );
+    if (!published.isSuccess()) {
+      // Don't fail the customer's save: logged, and recalc-claim-shares.apex repairs it.
+      ErrorLogger.log(
+        'ClaimSharingService',
+        'requestShares',
+        new SharingException(
+          'Claim_Share_Request__e not published: ' + published.getErrors()
+        ),
+        null
+      );
+    }
+  }
+
+  /** Replaces this row cause's shares on the given claims; value null = the claim has no center now. */
+  private static void replaceShares(
+    Map<Id, Id> newCenterByClaim,
+    Boolean deleteOld
+  ) {
+    if (deleteOld) {
       delete as system [
         SELECT Id
         FROM Claim__Share
