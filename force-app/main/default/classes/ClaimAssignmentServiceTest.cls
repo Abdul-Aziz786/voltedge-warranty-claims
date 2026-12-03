@@ -303,8 +303,8 @@ private class ClaimAssignmentServiceTest {
       'All 200 assigned'
     );
     Assert.isTrue(
-      queries <= 5,
-      'Eligibility (2) + assignment (2) + work orders (1) must use fixed queries, used: ' +
+      queries <= 7,
+      'Eligibility (2) + assignment (2) + work orders (1) + sharing (2) must use fixed queries, used: ' +
       queries
     );
   }

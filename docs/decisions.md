@@ -146,9 +146,16 @@ unique External Ids for dedupe and idempotency.
   claims an agent raised for them. Asset can't be targeted by a sharing set, so **Asset became Controlled by Parent**.
 - **Customer is never taken from the form**: `raiseClaim` overwrites `Customer__c` with the logged-in user's account, and
   the eligibility service still rejects a claim on an appliance that isn't the customer's (defence in depth).
-- **Apex managed sharing is owner-written**: `Claim__c` sharing reason `Service_Center__c`, an empty
-  `ClaimSharingService.syncShares` wired into the claim trigger, and `ClaimSharingServiceTest` as the contract
-  (7 tests; 5 fail until implemented). The contract was checked against a throwaway implementation that is not in git.
+- **Apex managed sharing** (`ClaimSharingService`, written by Claude at the owner's request; contract
+  `ClaimSharingServiceTest`, written first): row cause `Service_Center__c`, Edit access, **one share per claim** to the
+  `RoleAndSubordinates` group of the center's top partner role — partner users added later are covered with no code.
+  On a center change only rows with this row cause are deleted, then re-created; Owner/Manual shares are never touched.
+  `without sharing` because the running user (portal customer, ERP integration user) can't see other share rows.
+  Null centers are removed before `PortalAccountId IN :centers` (a null there matches every internal role).
+  Cost: 2 extra queries per claim transaction (bulk tests now allow 7, still fixed for 200 claims).
+- **Backfill**: claims assigned before a center had partner users have no share; `scripts/apex/recalc-claim-shares.apex`
+  shares them (run once in this org: 8 claims, 6 shares — Mumbai has no partner users). A scheduled recalculation is a
+  later hardening item.
 - **Account Role Optimization turned off** (`SharingSettings.enableAccountRoleOptimization = false`). With it on, an
   account's first partner user gets a per-user "Person Account" role with no `PortalAccountId`, and account roles only
   appear with a second user — so "share to the center's role group" silently shares with nobody. Off = stable account
@@ -168,3 +175,6 @@ unique External Ids for dedupe and idempotency.
   warranty end computed by the Asset trigger); raised CLM-000010 on her washer → Rejected (warranty ended Oct 2026),
   upload panel shown, "My claims" refreshed by itself. Found and fixed: permission sets lacked Apex class access to
   `CustomerPortalController` (Apex tests don't check class access). New assets take a moment to appear in lookup search.
+- **Live check, partner (2026-12-03)**: logged in as Chennai Portal Manager → home lists exactly the 4 Chennai claims.
+  Known gaps: the Appliance column is blank (partners can't read the customer's account/assets), and the Partner
+  Central template still shows sales wording and Sales/Marketing menus.

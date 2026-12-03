@@ -73,8 +73,8 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 ## Phase 7 — Experience Cloud portals (Week 9)
 
 - [x] Customer portal: register product, raise claim, upload invoice/photos
-- [ ] Partner portal: service center sees only its claims (site, users and contract test ready; needs `ClaimSharingService`)
-- [ ] Apex managed sharing on reassignment (`Claim__Share`) — owner writes `ClaimSharingService`
+- [x] Partner portal: service center sees only its claims
+- [x] Apex managed sharing on reassignment (`Claim__Share`)
 - [x] Sharing sets, guest user locked down
 
 ## Phase 8 — Reimbursement & approvals (Week 10)
