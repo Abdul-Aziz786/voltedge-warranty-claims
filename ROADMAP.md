@@ -86,7 +86,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 
 ## Phase 9 — Defect detection & analytics (Week 10)
 
-- [ ] Nightly `Database.Stateful` batch: failure rate per model/batch → Quality Alert + Platform Event
+- [x] Nightly `Database.Stateful` batch: failure rate per model/batch → Quality Alert + Platform Event
 - [x] Reports & dashboards: SLA compliance, cost per claim, top failing models, center performance
 
 ## Phase 10 — Notifications (Week 11)

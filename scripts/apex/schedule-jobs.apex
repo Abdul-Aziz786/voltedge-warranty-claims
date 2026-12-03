@@ -7,4 +7,7 @@ for (CronTrigger ct : [SELECT CronJobDetail.Name FROM CronTrigger WHERE CronJobD
 if (!existing.contains(ClaimSlaEscalationBatch.JOB_NAME)) {
     ClaimSlaEscalationBatch.scheduleHourly();
 }
+if (!existing.contains(ProductDefectBatch.JOB_NAME)) {
+    ProductDefectBatch.scheduleNightly();
+}
 System.debug('Scheduled jobs: ' + [SELECT CronJobDetail.Name, NextFireTime FROM CronTrigger WHERE CronJobDetail.JobType = '7']);

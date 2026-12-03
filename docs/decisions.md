@@ -275,12 +275,17 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
 - Live check (2026-12-03): every report returns data through the Analytics API, and the dashboard renders. SLA
   compliance is empty until some claim's deadline passes (demo claims are all from today).
 
-### Defect batch (owner-written)
+### Defect batch
 
-- Contract `ProductDefectBatchTest` and a compiling skeleton `ProductDefectBatch` with the design as TODO steps:
-  - scope Asset (with a Product2 and a manufacturing batch), with a subquery for real failure claims;
-  - `Database.Stateful` counts per product + batch;
-  - `finish()` updates or opens alerts and publishes `Quality_Alert_Raised__e` for new ones.
+- `ProductDefectBatch`, written by Claude at the owner's request against the contract `ProductDefectBatchTest` (written
+  first). Nightly at 2:00 (`scripts/apex/schedule-jobs.apex`).
+  - Scope Asset (with a Product2 and a manufacturing batch), with a `LIMIT 1` subquery for real failure claims: one
+    row tells us the unit failed.
+  - `Database.Stateful` maps of units and failing units per product + batch; nothing is written per chunk.
+  - `finish()`: one query for active alerts, one update, one insert, one publish of `Quality_Alert_Raised__e` for new
+    alerts. Failed publishes go to `ErrorLogger`. No threshold configured means no alerts.
+  - The subquery says `Rejection_Reason__c = NULL OR ... NOT IN` explicitly, so it doesn't depend on how `NOT IN`
+    treats nulls.
 - What counts as a failure: a unit with at least one claim not rejected as Duplicate, Invalid Serial or Excluded Fault.
   Out of Warranty still counts, because the unit did fail. A unit counts once however many claims it has.
 - `Defect_Min_Units__c` (20) keeps tiny batches out: 1 failure in 1 unit is not a 100% failure rate. Threshold:
@@ -291,3 +296,5 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
   through `start().iterator()` to prove state carries across chunks and to read `publishedAlerts`.
 - Alert visibility: owner sharing rule to the Quality Manager role. No permission set grants the quality team object
   access yet.
+- Live run (2026-12-03): completed with 0 errors and 0 alerts. Correct for this org: every demo manufacturing batch has
+  a single unit, below the 20-unit minimum.
