@@ -51,6 +51,10 @@ private class ClaimSlaEscalationBatchTest {
 
     @IsTest
     static void schedule_hourly_registersJobAndRunsBatch() {
+        // Job names are unique org-wide and tests can see real scheduled jobs; abort it here (rolled back after the test).
+        for (CronTrigger existing : [SELECT Id FROM CronTrigger WHERE CronJobDetail.Name = :ClaimSlaEscalationBatch.JOB_NAME]) {
+            System.abortJob(existing.Id);
+        }
         Test.startTest();
         Id jobId = ClaimSlaEscalationBatch.scheduleHourly();
         new ClaimSlaEscalationBatch().execute((SchedulableContext) null);

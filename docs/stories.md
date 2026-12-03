@@ -16,3 +16,12 @@ centers, so the in-flight assignments were invisible.
 **Action:** Made routing happen in exactly one place: the Queueable only resets claims to Approved/unassigned and the
 trigger routes them in one bulk pass with in-memory load counting.
 **Result:** Capacity is respected; one routing path to test and maintain.
+
+## Story: retries that can never double-order
+**Situation:** Part orders go from Salesforce to the ERP. Networks time out; a timeout doesn't tell you whether the ERP
+received the order.
+**Problem:** Blind retries could order the same compressor twice; no retries means lost orders.
+**Action:** Every order gets a UUID `Order_Ref__c` before the first call. The ERP enforces it as a UNIQUE key and its
+`place_part_order` function returns the existing order on a repeat. Salesforce retries only retryable failures
+(timeouts, 429, 5xx) with exponential backoff via delayed Queueables, logs each attempt, and fails fast on 4xx.
+**Result:** At-least-once delivery with exactly-once effect; every attempt is auditable in Integration Logs.

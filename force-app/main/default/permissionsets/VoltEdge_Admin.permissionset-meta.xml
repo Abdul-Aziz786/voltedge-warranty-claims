@@ -7,6 +7,10 @@
         <application>VoltEdge_Service</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Supabase_ERP-ERP_Service</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>true</editable>
         <field>Account.Active_Partner__c</field>
@@ -215,6 +219,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Part_Order__c.Tracking_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Part_Order__c.Warehouse__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

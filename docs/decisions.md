@@ -66,3 +66,16 @@ unique External Ids for dedupe and idempotency.
 - **Stock = on_hand + reserved** with `reserved <= on_hand` as a CHECK constraint, so stock can't be over-allocated.
 - **Seed has deliberate gaps** (P-AC-COMP = 0 in DEL, P-WM-MOTOR = 1 in CHN) to exercise backorders.
 - Schema lives in `supabase/migrations` (applied via the Supabase connector); `supabase/seed.sql` is re-run safe.
+- **`place_part_order` is a Postgres function**, so reserve-stock + create-order is one atomic transaction. It locks
+  the stock row first (concurrent orders for the last unit queue up), then checks for an existing `order_ref` and
+  returns it with `replayed: true`. Execute is revoked from anon/authenticated; only the secret key may call it.
+- **Secrets never in source**: the Named Credential holds only the URL; the External Credential defines the `apikey`
+  header as `{!$Credential.Supabase_ERP.SecretKey}`, and the key itself is typed into Setup on the principal.
+  Access to the principal is granted via permission sets (Admin, Service Manager).
+- **Callouts before DML**: Salesforce rejects a callout after uncommitted DML, so `ErpClient` keeps logs in memory and
+  the queueable inserts them after the last callout.
+- **Retry policy**: timeout / 408 / 429 / 5xx retried with backoff 2, 4, 8 min (delayed Queueable, max 10 min) up to
+  `App_Setting__mdt.Max_Callout_Retries__c`; other 4xx fail at once. Safe because the ERP de-duplicates on `order_ref`.
+- **50 orders per queueable run** (limit is 100 callouts per transaction); the rest chains on.
+- Test fix: tests can see real scheduled jobs and job names are unique, so the schedule test aborts the existing job first
+  (rolled back after the test).

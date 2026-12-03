@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warehouse__c</fullName>
+    <label>Warehouse</label>
+    <inlineHelpText>ERP warehouse. Defaults from the service center's region when left blank.</inlineHelpText>
+    <type>Picklist</type>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CHN</fullName>
+                <default>false</default>
+                <label>CHN</label>
+            </value>
+            <value>
+                <fullName>DEL</fullName>
+                <default>false</default>
+                <label>DEL</label>
+            </value>
+            <value>
+                <fullName>MUM</fullName>
+                <default>false</default>
+                <label>MUM</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

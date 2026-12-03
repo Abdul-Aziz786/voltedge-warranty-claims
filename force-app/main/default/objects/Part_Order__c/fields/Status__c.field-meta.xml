@@ -29,6 +29,11 @@
                 <label>Confirmed</label>
             </value>
             <value>
+                <fullName>Backordered</fullName>
+                <default>false</default>
+                <label>Backordered</label>
+            </value>
+            <value>
                 <fullName>Shipped</fullName>
                 <default>false</default>
                 <label>Shipped</label>
