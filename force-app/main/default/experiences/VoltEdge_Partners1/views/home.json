@@ -9,7 +9,7 @@
       "components": [
         {
           "componentAttributes": {
-            "richTextValue": "             <h1 style=\"text-align: center;\">                 <b style=\"font-size: 28px; color: #1e2443;\">Welcome!</b>             </h1>             <p style=\"text-align: center;\">                 <span style=\"font-size: 20px;\">Work on leads, register deals, and track progress with analytics.</span>             </p>        "
+            "richTextValue": "<h1 style=\"text-align: center;\"><b style=\"font-size: 28px; color: #1e2443;\">VoltEdge Service Partner Portal</b></h1><p style=\"text-align: center;\"><span style=\"font-size: 20px;\">Your center's assigned claims, work orders and the parts you use, in one place.</span></p>"
           },
           "componentName": "forceCommunity:richTextInline",
           "id": "ef1000de-e563-409c-ab82-fb4b29dabd75",

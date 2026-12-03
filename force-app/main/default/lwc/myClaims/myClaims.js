@@ -8,6 +8,7 @@ import ERROR from "@salesforce/label/c.CP_Error";
 const COLUMNS = [
   { label: "Claim", fieldName: "name" },
   { label: "Appliance", fieldName: "product" },
+  { label: "Serial", fieldName: "serial" },
   { label: "Fault", fieldName: "fault" },
   { label: "Status", fieldName: "status" },
   { label: "Raised", fieldName: "raised", type: "date" }
@@ -30,7 +31,8 @@ export default class MyClaims extends LightningElement {
       this.rows = result.data.map((c) => ({
         id: c.Id,
         name: c.Name,
-        product: c.Asset__r?.Product2?.Name,
+        product: c.Product_Name__c,
+        serial: c.Asset_Serial__c,
         fault: c.Fault_Category__c,
         status: c.Status__c,
         raised: c.CreatedDate

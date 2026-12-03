@@ -35,7 +35,8 @@ describe("c-my-claims", () => {
         Status__c: "Assigned",
         Fault_Category__c: "Leakage",
         CreatedDate: "2026-12-03T10:00:00Z",
-        Asset__r: { Product2: { Name: "Inverter AC" } }
+        Product_Name__c: "Inverter AC",
+        Asset_Serial__c: "SN-1"
       }
     ]);
     await flush();
@@ -44,6 +45,7 @@ describe("c-my-claims", () => {
     ).toMatchObject({
       name: "CLM-1",
       product: "Inverter AC",
+      serial: "SN-1",
       status: "Assigned"
     });
   });

@@ -176,5 +176,7 @@ unique External Ids for dedupe and idempotency.
   upload panel shown, "My claims" refreshed by itself. Found and fixed: permission sets lacked Apex class access to
   `CustomerPortalController` (Apex tests don't check class access). New assets take a moment to appear in lookup search.
 - **Live check, partner (2026-12-03)**: logged in as Chennai Portal Manager → home lists exactly the 4 Chennai claims.
-  Known gaps: the Appliance column is blank (partners can't read the customer's account/assets), and the Partner
-  Central template still shows sales wording and Sales/Marketing menus.
+  Appliance and serial come from formula fields on the claim (`Product_Name__c`, `Asset_Serial__c`). A formula shows
+  its value even when the user can't read the related record, so partners see what they are repairing without being
+  given the customer's asset or account. `ClaimSharingServiceTest` checks both halves. The partner site has its own
+  navigation menu (Claims, Work Orders, Files) and header text instead of the Partner Central template's sales wording.

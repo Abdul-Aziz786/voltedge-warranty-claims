@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Name__c</fullName>
+    <description
+  >Appliance product, for users who can't open the customer's asset (partners). Cross-object formulas show the value regardless of access to the asset, so only this field is exposed, not the customer's account.</description>
+    <externalId>false</externalId>
+    <formula>Asset__r.Product2.Name</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

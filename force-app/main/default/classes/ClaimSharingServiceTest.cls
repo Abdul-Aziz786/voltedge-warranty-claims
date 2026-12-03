@@ -213,4 +213,29 @@ private class ClaimSharingServiceTest {
       'Partner sees all of them'
     );
   }
+
+  @IsTest
+  static void partnerSeesApplianceButNotCustomerAsset() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    Id assetId = [SELECT Asset__c FROM Claim__c WHERE Id = :claim.Id].Asset__c;
+    List<Claim__c> visible;
+    Integer assetsVisible;
+    Test.startTest();
+    System.runAs(partnerOf('North Partner')) {
+      visible = CustomerPortalController.getMyClaims();
+      assetsVisible = [SELECT COUNT() FROM Asset WHERE Id = :assetId];
+    }
+    Test.stopTest();
+
+    Assert.isNotNull(
+      visible[0].Product_Name__c,
+      'Partner knows which product to repair'
+    );
+    Assert.isNotNull(visible[0].Asset_Serial__c, 'and its serial number');
+    Assert.areEqual(
+      0,
+      assetsVisible,
+      'without access to the customer\'s asset or account'
+    );
+  }
 }
