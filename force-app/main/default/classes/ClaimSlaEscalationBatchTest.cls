@@ -1,0 +1,64 @@
+@IsTest
+private class ClaimSlaEscalationBatchTest {
+    @TestSetup
+    static void setup() {
+        Account customer = TestDataFactory.customer();
+        insert customer;
+        Product2 p = TestDataFactory.product('Washer');
+        insert p;
+        List<Asset> assets = new List<Asset>();
+        for (Integer i = 0; i < 4; i++) {
+            assets.add(TestDataFactory.asset(customer.Id, p.Id, Date.today()));
+        }
+        insert assets;
+        List<Claim__c> claims = new List<Claim__c>();
+        for (Integer i = 0; i < 4; i++) {
+            Claim__c c = TestDataFactory.claim(customer.Id, assets[i].Id);
+            c.Description__c = new List<String>{ 'overdue', 'resolved', 'future', 'escalated' }[i];
+            claims.add(c);
+        }
+        insert claims;
+
+        Datetime past = Datetime.now().addHours(-1);
+        for (Claim__c c : claims) {
+            c.SLA_Due__c = c.Description__c == 'future' ? Datetime.now().addHours(5) : past;
+            c.Status__c = c.Description__c == 'resolved' ? 'Resolved' : c.Status__c;
+            c.Escalated__c = c.Description__c == 'escalated';
+        }
+        update claims;
+    }
+
+    private static Map<String, Boolean> escalatedByCase() {
+        Map<String, Boolean> result = new Map<String, Boolean>();
+        for (Claim__c c : [SELECT Description__c, Escalated__c FROM Claim__c]) {
+            result.put(c.Description__c, c.Escalated__c);
+        }
+        return result;
+    }
+
+    @IsTest
+    static void batch_flagsOnlyOverdueUnresolvedClaims() {
+        Test.startTest();
+        Database.executeBatch(new ClaimSlaEscalationBatch());
+        Test.stopTest();
+
+        Map<String, Boolean> escalated = escalatedByCase();
+        Assert.isTrue(escalated.get('overdue'), 'Overdue open claim escalated');
+        Assert.isFalse(escalated.get('resolved'), 'Resolved claim not escalated');
+        Assert.isFalse(escalated.get('future'), 'Claim within SLA not escalated');
+        Assert.isTrue(escalated.get('escalated'), 'Already escalated claim stays escalated');
+    }
+
+    @IsTest
+    static void schedule_hourly_registersJobAndRunsBatch() {
+        Test.startTest();
+        Id jobId = ClaimSlaEscalationBatch.scheduleHourly();
+        new ClaimSlaEscalationBatch().execute((SchedulableContext) null);
+        Test.stopTest();
+
+        CronTrigger job = [SELECT CronExpression, CronJobDetail.Name FROM CronTrigger WHERE Id = :jobId];
+        Assert.areEqual('0 0 * * * ?', job.CronExpression, 'Runs at the top of every hour');
+        Assert.areEqual(ClaimSlaEscalationBatch.JOB_NAME, job.CronJobDetail.Name, 'Job name');
+        Assert.isTrue(escalatedByCase().get('overdue'), 'Scheduled execute starts the batch');
+    }
+}

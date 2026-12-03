@@ -38,3 +38,22 @@ unique External Ids for dedupe and idempotency.
 - **TestDataFactory unique values** use a random per-transaction prefix: static counters reset between `@TestSetup`
   and each test method, which caused a DUPLICATE_VALUE on `Serial_Key__c` in the bulk test.
 - Code Analyzer flags `ApexUnitTestClassShouldHaveAsserts` on tests that assert through a helper method — false positive.
+
+## Phase 4 — Assignment & SLA
+- **Routing by postal code** via `Service_Area__c` (a postal code can be served by several centers), then the
+  **lowest load ratio** (open claims ÷ capacity); tie → larger center. Load = one aggregate query, then counted in
+  memory so a 200-claim insert spreads across centers correctly. Total for eligibility + routing: 4 queries per insert.
+- **Capacity counts open claims (Assigned / In Repair)**, using `Max_Open_Work_Orders__c` as the limit.
+  `Open_Work_Orders__c` is left for Phase 6 when work orders exist.
+- **No center available → claim stays Approved and unassigned** rather than failing the save; dispatchers pick it up.
+- **SLA starts at approval**, calendar hours. Never moved once set, so reassignment doesn't reset the customer promise.
+  Shortcut: switch to `BusinessHours.add()` if the business defines working hours.
+- **Reassignment is a Queueable** started from the Account trigger when `Active_Partner__c` goes false — a center can
+  hold hundreds of claims, too many for the user's save. Only "Assigned" claims move; "In Repair" stays put.
+- **Bug found by tests:** the queueable first routed claims itself and then the Claim trigger routed them again in the
+  same update. The trigger's capacity query still saw the old values (before-update), so a center got overfilled.
+  Fix: the queueable only puts claims back to Approved and lets the trigger route once.
+- **Chained queueables can't run in tests**, so chaining is guarded by `Test.isRunningTest()` and the chunk logic is
+  tested with `chunkSize = 1`. Max chain depth 50, then it logs and stops.
+- **Escalation batch** flags `Escalated__c` with partial-success DML, then sends a custom notification. A failed
+  notification is logged and never undoes the flag. `SLA_Setting__mdt.Escalation_Email__c` is not used yet.

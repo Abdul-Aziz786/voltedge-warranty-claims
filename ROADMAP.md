@@ -41,10 +41,11 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] Work Order Part: copy part price into `Unit_Cost__c`
 
 ## Phase 4 — Assignment & SLA (Week 4)
-- [ ] Assign nearest Service Center by region with capacity (aggregate SOQL on open workload)
-- [ ] SLA due date from `SLA_Setting__mdt`
-- [ ] Hourly Scheduled Batch: escalate breaches, notify managers
-- [ ] Queueable for heavy reassignment
+- [x] Assign service center by postal code (Service_Area__c) with capacity, lowest load ratio (aggregate SOQL)
+- [x] SLA due date from `SLA_Setting__mdt` when a claim is approved
+- [x] Hourly Scheduled Batch: escalate breaches, custom notification to owner + Service Escalations group
+- [x] Queueable reassignment when a service center is deactivated (chained in chunks)
+- [x] `scripts/apex/schedule-jobs.apex` (re-run safe)
 
 ## Phase 5 — ERP integration with Supabase (Week 5–6)
 - [ ] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref`

@@ -131,7 +131,7 @@ private class ClaimEligibilityServiceTest {
         Test.stopTest();
 
         Assert.areEqual(200, [SELECT COUNT() FROM Claim__c WHERE Status__c = 'Approved'], 'All 200 claims approved');
-        Assert.isTrue(queries <= 2, 'Eligibility must use a fixed number of queries, used: ' + queries);
+        Assert.isTrue(queries <= 4, 'Eligibility (2) + assignment (2) must use a fixed number of queries, used: ' + queries);
     }
 
     @IsTest
