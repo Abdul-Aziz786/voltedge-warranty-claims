@@ -1,0 +1,59 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "0b9f0019-c554-4760-8a6a-a6bd73b7b2c9",
+  "label": "Search",
+  "regions": [
+    {
+      "id": "f3205696-c3c6-4c7f-9142-cd6894588d1e",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "scopes": [
+              {
+                "isPublic": false,
+                "name": "Lead"
+              },
+              {
+                "isPublic": false,
+                "name": "Opportunity"
+              },
+              {
+                "isPublic": false,
+                "name": "Campaign"
+              },
+              {
+                "isPublic": false,
+                "name": "ContentDocument"
+              }
+            ],
+            "searchResultFiltering": true,
+            "searchTerm": "{!term}",
+            "showTopResults": true
+          },
+          "componentName": "forceCommunity:search",
+          "id": "317a3b48-3316-4c26-987f-0f1041babacb",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "bea14a7d-3a79-47c7-9a63-08bf4c854dd0",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "d6bb6112-9832-4705-bd35-7c635befc1c2",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "global-search"
+}

@@ -1,0 +1,60 @@
+{
+  "appPageId": "240cbb37-d2de-40a7-b8af-d3f2a6c2b351",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "96941824-231e-4633-a4bd-bebb6f8d5d90",
+  "label": "User Settings",
+  "regions": [
+    {
+      "id": "2faac6fb-638d-4509-940e-688d3b21e82c",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "accountSectionTitle": "Account",
+            "accountTabName": "Account Management",
+            "connectedSourcesTabName": "Connected Sources",
+            "deleteAccountButtonTitle": "Deactivate My Account",
+            "deleteAccountConfirmationPopupBody": "After you deactivate your account, you'll lose access to this site.",
+            "deleteAccountConfirmationPopupButtonTitle": "Got It",
+            "deleteAccountConfirmationPopupTitle": "Deactivate your account?",
+            "deleteAccountErrorMessage": "Something went wrong. Contact your site administrator.",
+            "deleteAccountSectionTitle": "Deactivate Account",
+            "emailNotificationsTitle": "Email Notifications",
+            "emailSectionDescText": "When email notifications are enabled, email me when someone:",
+            "hideAccountDeleteSection": true,
+            "hideChatterNotificationSettings": false,
+            "hideConnectedSources": false,
+            "hideEmailNotificationSettings": false,
+            "hideProfileVisibilitySettings": false,
+            "id": "{!recordId}",
+            "locationTitle": "Location",
+            "profileSectionDescText": "Customize who is able to see what on your profile page",
+            "profileSectionToolTipText": "Restricted: Visible to the employees of the company that created the site. Members: Visible to logged-in members. Public: Visible to anyone viewing pages that don't require login.",
+            "profileVisibilityTitle": "Profile Visibility",
+            "settingsPageTitle": "My Settings"
+          },
+          "componentName": "forceCommunity:userSettingsCustomizable",
+          "id": "da834586-51a5-4d7d-9f97-5034a34ea4d7",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "e9c1cd35-c311-4c5c-b750-e0dcf5474c40",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "5f98742f-b9a7-4b5d-9f91-53aab15df8a1",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "usersettings"
+}

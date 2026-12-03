@@ -1,0 +1,12 @@
+{
+  "activeViewId": "166ea04a-5a67-45ae-8630-43eadbd2adee",
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "configurationTags": [],
+  "devName": "Contact_Support",
+  "id": "693bb6a3-dc3d-4793-97d3-a849b34c0801",
+  "label": "Contact Support",
+  "pageAccess": "UseParent",
+  "routeType": "contactsupport",
+  "type": "route",
+  "urlPrefix": "contactsupport"
+}

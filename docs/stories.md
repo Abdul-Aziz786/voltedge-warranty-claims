@@ -48,3 +48,15 @@ managers saw no service centers. I added a criteria-based sharing rule (Service 
 and made Contact Controlled by Parent so technicians follow their center. Then I learned that criteria-based rules aren't
 evaluated in Apex tests, so the test inserts the same share the rule would create. **Result.** The controller stays in user
 mode, managers see exactly the centers and technicians they need, and the test proves it as a real manager.
+
+## Story: the sharing that shared with nobody
+
+**Situation.** Partner users must see only their service center's claims, so the plan was Apex managed sharing to the
+center's partner role group. **Task.** Prove the design before building on it. **Action.** I wrote the contract tests
+first and ran them against a quick throwaway implementation: zero shares. A debug test printed the partner user's role:
+"Partner Person Account", with no link to the account. New orgs have _Account Role Optimization_ on — an account's
+first partner user gets a per-user role, and account roles only appear with a second user. I turned it off in
+`SharingSettings`, so every center has stable roles to share with. The same contract also caught a second bug: binding a
+null center into `PortalAccountId IN :ids` matches every internal role. **Result.** The rule that "a center sees only
+its claims" rests on a setting that's now in source control and on tests that fail if it breaks, not on how the
+first test org happened to behave.

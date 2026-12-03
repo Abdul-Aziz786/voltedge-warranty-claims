@@ -1,0 +1,174 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:dynamicLayout",
+  "dataProviders": [],
+  "id": "d357047c-925f-4197-b00b-d975204962c3",
+  "label": "User Profile",
+  "regions": [
+    {
+      "id": "2c25f144-3f03-4c35-b0e8-bc17a768b33e",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "id": "{!recordId}",
+            "showFullPhotoAsCircle": true,
+            "showReputation": false
+          },
+          "componentName": "forceCommunity:userProfileHeader",
+          "id": "7feaf7cb-7dfd-4ddc-a7aa-ec91ec16c804",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "tabsetConfig": {
+              "UUID": "e442955a-6fab-498d-a467-775bfa82b7c3",
+              "activeTab": "tab1",
+              "tabs": [
+                {
+                  "UUID": "64aaf1b0-cc47-420c-9585-23b603c2b504",
+                  "allowGuestUser": false,
+                  "locked": false,
+                  "seedComponents": [
+                    {
+                      "attributes": {},
+                      "fqn": "forceCommunity:userProfileDetail"
+                    }
+                  ],
+                  "tabKey": "tab1",
+                  "tabName": "Details"
+                },
+                {
+                  "UUID": "74aeb2b6-ef44-473e-af0f-44691d885513",
+                  "allowGuestUser": false,
+                  "locked": false,
+                  "seedComponents": [
+                    {
+                      "attributes": {},
+                      "fqn": "forceCommunity:userRelatedList"
+                    }
+                  ],
+                  "tabKey": "tab2",
+                  "tabName": "Related"
+                }
+              ],
+              "useOverflowMenu": false
+            }
+          },
+          "componentName": "forceCommunity:tabLayout",
+          "id": "e442955a-6fab-498d-a467-775bfa82b7c3",
+          "regions": [
+            {
+              "components": [
+                {
+                  "componentAttributes": {
+                    "id": "{!recordId}"
+                  },
+                  "componentName": "forceCommunity:userProfileDetail",
+                  "id": "4e513cdc-9259-4bad-9d5c-fcbf9b5a119f",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "64aaf1b0-cc47-420c-9585-23b603c2b504",
+              "regionLabel": "Details",
+              "regionName": "tab1",
+              "renditionMap": {},
+              "type": "region"
+            },
+            {
+              "components": [
+                {
+                  "componentAttributes": {
+                    "userId": "{!recordId}"
+                  },
+                  "componentName": "forceCommunity:userRelatedList",
+                  "id": "d2f42c7c-f6b4-4bc4-ad2d-81e45ce83dab",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "74aeb2b6-ef44-473e-af0f-44691d885513",
+              "regionLabel": "Related",
+              "regionName": "tab2",
+              "renditionMap": {},
+              "type": "region"
+            }
+          ],
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "background": "background: rgba(0,0,0,0)",
+            "backgroundOverlay": "rgba(0,0,0,0.5)",
+            "contentAreaWidth": 100,
+            "sectionConfig": {
+              "UUID": "aeef3a4b-a895-4351-a3a2-a03967f06440",
+              "columns": [
+                {
+                  "UUID": "ff68f3ef-14c7-4339-b6c3-559c06b14f17",
+                  "columnKey": "col1",
+                  "columnName": "Connect Account Column",
+                  "columnWidth": "12",
+                  "seedComponents": [
+                    {
+                      "attributes": {
+                        "sfdc:identifier": "runtime_sales_prm_connectAccountContainer"
+                      },
+                      "fqn": "runtime_sales_prm:connectAccountContainer"
+                    }
+                  ]
+                }
+              ]
+            },
+            "sectionHeight": 32
+          },
+          "componentName": "forceCommunity:section",
+          "id": "aeef3a4b-a895-4351-a3a2-a03967f06440",
+          "regions": [
+            {
+              "components": [
+                {
+                  "componentAttributes": {},
+                  "componentName": "runtime_sales_prm:connectAccountContainer",
+                  "id": "314acfb6-7722-4eb1-a437-f2a5e0058822",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "ff68f3ef-14c7-4339-b6c3-559c06b14f17",
+              "regionLabel": "Connect Account Column",
+              "regionName": "col1",
+              "renditionMap": {},
+              "type": "region"
+            }
+          ],
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "5e064e0a-2b23-470c-a384-1e5b52273e87",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "a04573d6-90fb-42e5-b88b-06878b5383b9",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "detail-005"
+}

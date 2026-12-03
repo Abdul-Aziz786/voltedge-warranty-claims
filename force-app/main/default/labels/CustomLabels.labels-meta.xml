@@ -121,4 +121,84 @@
         <value
     >Live updates are off. Refresh the page to see changes from other dispatchers.</value>
     </labels>
+    <labels>
+        <fullName>CP_Register_Title</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Register_Title</shortDescription>
+        <value>Register an appliance</value>
+    </labels>
+    <labels>
+        <fullName>CP_Registered</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Registered</shortDescription>
+        <value>Appliance registered</value>
+    </labels>
+    <labels>
+        <fullName>CP_Claim_Title</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Claim_Title</shortDescription>
+        <value>Raise a warranty claim</value>
+    </labels>
+    <labels>
+        <fullName>CP_Claim_Submitted</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Claim_Submitted</shortDescription>
+        <value>Claim submitted</value>
+    </labels>
+    <labels>
+        <fullName>CP_Upload_Label</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Upload_Label</shortDescription>
+        <value>Upload invoice and photos (PDF, JPG, PNG)</value>
+    </labels>
+    <labels>
+        <fullName>CP_Uploaded</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Uploaded</shortDescription>
+        <value>Files uploaded</value>
+    </labels>
+    <labels>
+        <fullName>CP_My_Claims</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_My_Claims</shortDescription>
+        <value>My claims</value>
+    </labels>
+    <labels>
+        <fullName>CP_No_Claims</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_No_Claims</shortDescription>
+        <value>You have not raised any claims yet.</value>
+    </labels>
+    <labels>
+        <fullName>CP_New_Claim</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_New_Claim</shortDescription>
+        <value>Raise another claim</value>
+    </labels>
+    <labels>
+        <fullName>CP_Error</fullName>
+        <categories>Customer Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP_Error</shortDescription>
+        <value>Something went wrong</value>
+    </labels>
 </CustomLabels>

@@ -1,0 +1,58 @@
+{
+  "appPageId": "240cbb37-d2de-40a7-b8af-d3f2a6c2b351",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "6f1f8e8e-5400-4f0b-afa9-2740660c7be5",
+  "label": "User Profile",
+  "regions": [
+    {
+      "id": "e91ad27d-efb9-48b1-ae7d-ff1aea87aa01",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "caseCreateLabel": "Create Case",
+            "caseFilterName": "AllOpenCases",
+            "caseHeaderLabel": "My Cases",
+            "casesTabLabel": "Cases",
+            "detailsTabLabel": "Details",
+            "feedTabLabel": "Feed",
+            "knowledgeableAboutTitle": "Knows About",
+            "maxTopics": 5,
+            "recognitionbuttonLabel": "Give",
+            "relatedTabLabel": "Related",
+            "showAllUpdates": false,
+            "showBadges": true,
+            "showFullPhotoAsCircle": true,
+            "showKnowledgeableAbout": true,
+            "showRelatedList": true,
+            "showReputationInInfluenceCard": false,
+            "showStats": true,
+            "userBadgesTitle": "Recognition Badges",
+            "userId": "{!recordId}",
+            "userStatsTitle": "Influence"
+          },
+          "componentName": "forceCommunity:userRecordHome",
+          "id": "aea9639e-c09b-4105-b865-390c66929341",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "29165be7-ac94-4d49-a2f1-2aef0fd07722",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "7d27d4eb-292c-447d-9908-376ebb107854",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "detail-005"
+}

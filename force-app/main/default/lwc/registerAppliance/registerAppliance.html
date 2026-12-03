@@ -1,0 +1,42 @@
+<template>
+  <lightning-card title={labels.TITLE} icon-name="standard:asset_object">
+    <div class="slds-p-horizontal_medium slds-is-relative">
+      <template lwc:if={isSaving}>
+        <lightning-spinner
+          alternative-text="Saving"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <lightning-record-edit-form
+        object-api-name="Asset"
+        onsubmit={handleSubmit}
+        onsuccess={handleSuccess}
+        onerror={handleError}
+      >
+        <lightning-messages></lightning-messages>
+        <lightning-input-field
+          field-name="Product2Id"
+          required
+        ></lightning-input-field>
+        <lightning-input-field
+          field-name="SerialNumber"
+          required
+        ></lightning-input-field>
+        <lightning-input-field
+          field-name="PurchaseDate"
+          required
+        ></lightning-input-field>
+        <lightning-input-field
+          field-name="Dealer_Name__c"
+        ></lightning-input-field>
+        <lightning-button
+          class="slds-m-top_small"
+          type="submit"
+          variant="brand"
+          label={labels.TITLE}
+          disabled={isSaving}
+        ></lightning-button>
+      </lightning-record-edit-form>
+    </div>
+  </lightning-card>
+</template>

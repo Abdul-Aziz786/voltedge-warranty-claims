@@ -132,3 +132,39 @@ unique External Ids for dedupe and idempotency.
 - **Demo data**: `scripts/apex/demo-claims.apex` inserts one claim per in-warranty seed asset (max 8, re-runnable).
 - **Live check (2026-12-03)**: Chennai queue showed 4 work orders; Arun was flagged "No AC skill"; assigning to Ravi showed
   the toast, removed the order and set his load to 1/4; ERP stock for the inverter compressor came back CHN 5 · DEL 0 · MUM 4.
+
+## Phase 7 — Experience Cloud portals
+
+- **Two Aura sites**: "VoltEdge Customers" (Customer Service template, `/customers`) and "VoltEdge Partners" (Partner
+  Central, `/partners`). Aura over LWR because the templates bring object list and record pages for free; the custom
+  parts are three LWCs. Both are login-only (`isAvailableToGuests: false`), self-registration off, welcome emails off.
+- **Licenses**: customers use Customer Community (high volume: no roles, so access comes from **sharing sets**);
+  service-center staff use Partner Community (roles, so access comes from **Apex managed sharing** to the center's role
+  group). Partner users reuse `VoltEdge_Technician`; customers get `VoltEdge_Customer_Portal` (Asset create, Claim create,
+  read-only status fields, `CustomerPortalController`).
+- **Sharing set `Customer_Own_Records`**: Account `Id` and Claim `Customer__c` = the user's account, so customers also see
+  claims an agent raised for them. Asset can't be targeted by a sharing set, so **Asset became Controlled by Parent**.
+- **Customer is never taken from the form**: `raiseClaim` overwrites `Customer__c` with the logged-in user's account, and
+  the eligibility service still rejects a claim on an appliance that isn't the customer's (defence in depth).
+- **Apex managed sharing is owner-written**: `Claim__c` sharing reason `Service_Center__c`, an empty
+  `ClaimSharingService.syncShares` wired into the claim trigger, and `ClaimSharingServiceTest` as the contract
+  (7 tests; 5 fail until implemented). The contract was checked against a throwaway implementation that is not in git.
+- **Account Role Optimization turned off** (`SharingSettings.enableAccountRoleOptimization = false`). With it on, an
+  account's first partner user gets a per-user "Person Account" role with no `PortalAccountId`, and account roles only
+  appear with a second user — so "share to the center's role group" silently shares with nobody. Off = stable account
+  roles to share with. Found with a throwaway test that printed the partner user's role.
+- **Guest lockdown**: `enableSecureGuestAccess` was false in the scratch org — now true. Guest profiles have no object
+  permissions, no Apex classes, no API, no flows; `GuestAccessTest` fails CI if anyone grants one.
+- **Test users**: tests create portal users as `TestDataFactory.portalAccountOwner()` (admin with the Service Operations
+  Director role + `VoltEdge_Admin`). The sample "CEO" role can't be assigned (INVALID_CROSS_REFERENCE_KEY), and a test
+  can't change its own running user's role. Standard external profiles need
+  `CommunitiesSettings.enableOotbProfExtUserOpsEnable`.
+- **Org setup**: `scripts/apex/portal/1-admin-role.apex`, `2-partner-accounts.apex`, `3-portal-users.apex` — three files
+  because user and record DML can't share a transaction (MIXED_DML). No passwords: use "Log in to Experience as User".
+- **Source hygiene**: retrieved Network files carried the Dev Hub owner's personal email as `emailSenderAddress` →
+  replaced with `noreply@example.com`. Site files' `siteAdmin` / `siteGuestRecordDefaultOwner` (org-specific usernames)
+  removed. `scripts/apex/unschedule-jobs.apex` pauses the SLA job before Apex deploys.
+- **Live check (2026-12-03)**, logged in as customer Anita Desai: registered appliance VE-DEMO-0001 (owned by her,
+  warranty end computed by the Asset trigger); raised CLM-000010 on her washer → Rejected (warranty ended Oct 2026),
+  upload panel shown, "My claims" refreshed by itself. Found and fixed: permission sets lacked Apex class access to
+  `CustomerPortalController` (Apex tests don't check class access). New assets take a moment to appear in lookup search.

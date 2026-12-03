@@ -20,6 +20,7 @@ public inherited sharing class ClaimTriggerHandler extends TriggerHandler {
 
   protected override void afterInsert(Map<Id, SObject> newRecords) {
     WorkOrderService.syncWithClaims((List<Claim__c>) newRecords.values(), null);
+    ClaimSharingService.syncShares((List<Claim__c>) newRecords.values(), null);
   }
 
   protected override void afterUpdate(
@@ -27,6 +28,10 @@ public inherited sharing class ClaimTriggerHandler extends TriggerHandler {
     Map<Id, SObject> oldRecords
   ) {
     WorkOrderService.syncWithClaims(
+      (List<Claim__c>) newRecords.values(),
+      (Map<Id, Claim__c>) oldRecords
+    );
+    ClaimSharingService.syncShares(
       (List<Claim__c>) newRecords.values(),
       (Map<Id, Claim__c>) oldRecords
     );

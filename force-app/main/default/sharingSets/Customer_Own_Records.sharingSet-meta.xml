@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>Account</object>
+        <objectField>Id</objectField>
+        <userField>Account</userField>
+    </accessMappings>
+    <accessMappings>
+        <accessLevel>Read</accessLevel>
+        <object>Claim__c</object>
+        <objectField>Customer__c</objectField>
+        <userField>Account</userField>
+    </accessMappings>
+    <description
+  >Customers see their own person account (and its appliances: Asset is Controlled by Parent) and every claim raised for it, including ones an agent created on their behalf.</description>
+    <name>Customer Own Records</name>
+    <profiles>Customer Community User</profiles>
+</SharingSet>

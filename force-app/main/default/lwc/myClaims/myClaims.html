@@ -1,0 +1,26 @@
+<template>
+  <lightning-card title={title} icon-name="standard:case">
+    <div class="slds-p-horizontal_medium slds-is-relative">
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <template lwc:if={error}>
+        <div class="slds-text-color_error" role="alert">{error}</div>
+      </template>
+      <template lwc:if={isEmpty}>
+        <p class="slds-text-color_weak">{labels.EMPTY}</p>
+      </template>
+      <template lwc:if={hasRows}>
+        <lightning-datatable
+          key-field="id"
+          data={rows}
+          columns={columns}
+          hide-checkbox-column
+        ></lightning-datatable>
+      </template>
+    </div>
+  </lightning-card>
+</template>

@@ -1,0 +1,11 @@
+{
+  "activeViewId": "07354119-03e7-4d0c-a543-9b2788f96936",
+  "appPageId": "6c2f1a7d-75da-44cb-82de-bb33b0634f4f",
+  "configurationTags": [],
+  "devName": "Login_Error",
+  "id": "ec4c01d1-1a1d-4597-893f-310c6d2281d9",
+  "label": "Login Error",
+  "routeType": "login-error",
+  "type": "route",
+  "urlPrefix": "error"
+}

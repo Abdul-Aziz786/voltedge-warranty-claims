@@ -1,0 +1,75 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:sldsTwoCol84Layout",
+  "dataProviders": [],
+  "id": "506350d4-d970-4c15-8689-13e1d68f83a4",
+  "label": "Resources",
+  "regions": [
+    {
+      "id": "f3d97837-3713-49db-8941-fdc477dda865",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "librariesHeaderLabel": "Libraries",
+            "showWorkspaceImage": true
+          },
+          "componentName": "forceCommunity:workspacesList",
+          "id": "d3aecf69-717f-4318-abc4-1fb743c863c9",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "a6179ffa-f614-4989-8956-1e2c5d944110",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "title": "Popular Now"
+          },
+          "componentName": "forceChatter:recommendationsBig",
+          "id": "23974315-7417-4108-9152-9d8863e25b2d",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "e343c815-6121-40cf-b089-c6ddae4a2150",
+      "regionName": "sidebar",
+      "type": "region"
+    },
+    {
+      "id": "d19621bd-3e24-46a8-82ba-e8dd0d69c5ef",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Resources"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "127af78a-4fb8-4b51-9382-b4cabf80a1b3",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "bafb4b89-51c9-4c9d-b3c0-e1e39be57013",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "files"
+}

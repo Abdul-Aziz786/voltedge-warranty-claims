@@ -1,0 +1,232 @@
+{
+  "appPageId": "240cbb37-d2de-40a7-b8af-d3f2a6c2b351",
+  "componentName": "siteforce:sldsTwoCol84SidebarFeaturedLayout",
+  "dataProviders": [],
+  "id": "663b650a-1f78-4fbc-a8c3-dfd568ea0f50",
+  "label": "Topic Detail",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "bannerText": "",
+            "bannerTextWithKnowledge": "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "bannerTextWithoutKnowledge": "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "pageType": "topic",
+            "showSubTopics": true,
+            "title": "Welcome!",
+            "uniqueNameOrId": ""
+          },
+          "componentName": "forceCommunity:headline",
+          "id": "8b292e4d-2e50-4b1f-bf97-a62625375e31",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "f5c43a7e-8e5f-417d-9826-f30764409952",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "title": "Description",
+            "topicId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:topicDescription",
+          "id": "d9152c09-e07c-41c5-bc1b-3823401a7542",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "showArticles": true,
+            "showFollowers": true,
+            "showPosts": true,
+            "showTalkingAbout": true,
+            "topicId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:topicMetrics",
+          "id": "39fdde51-2135-412d-b7d8-db6d2b5e0f46",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "buttonAlignment": "center",
+            "buttonBgColor": "",
+            "buttonBgHoverColor": "",
+            "buttonBorderColor": "",
+            "buttonMaxWidth": 100,
+            "buttonRadius": 0,
+            "buttonTextColor": "",
+            "buttonTextHoverColor": "",
+            "confirmationMessage": "Got it!",
+            "followUpPromptLabel": "Can we close your question?",
+            "isAskFollowPromptEnabled": true,
+            "isIncludeArticlesEnabled": false,
+            "isIncludeDiscussionsEnabled": true,
+            "isInitialSatisfactionPromptEnabled": true,
+            "isPublisherDeflectionEnabled": true,
+            "label": "Ask a Question",
+            "maxSuggestions": 5,
+            "satisfactionPromptLabel": "Did we help to answer your question?",
+            "showDetails": false,
+            "showTopics": true,
+            "uneditableTopics": false
+          },
+          "componentName": "forceCommunity:askCommunity",
+          "id": "5f3d508b-7db8-4824-8329-61890d902d9e",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "buttonAlignment": "center",
+            "buttonBgColor": "",
+            "buttonBgHoverColor": "",
+            "buttonBorderColor": "",
+            "buttonMaxWidth": 100,
+            "buttonRadius": 0,
+            "buttonTextColor": "",
+            "buttonTextHoverColor": "",
+            "recordId": "{!recordId}",
+            "showNotificationMenu": true
+          },
+          "componentName": "forceCommunity:follow",
+          "id": "31917601-7a77-436a-a25b-772bc142d89e",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "a6c47f36-3196-4521-9dab-9038ecea665b",
+      "regionName": "featured",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "activeTab": "{!selectedTab}",
+            "articleListPageSize": 10,
+            "articleTabLabel": "Articles",
+            "defaultSortOrderCompactFeed": "Relevance",
+            "defaultSortOrderFullFeed": "Relevance",
+            "discussionTabLabel": "Discussions",
+            "searchTerm": "{!term}",
+            "showArticleTab": true,
+            "showCompactFeedInDiscussion": true,
+            "topicId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:resultsList",
+          "id": "990fe787-85f2-4368-b60a-a4901e968dda",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "16946162-95e7-49fa-90eb-01d46d0d5bb0",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "showTopicsMetric": true,
+            "title": "Related Topics",
+            "topicId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:relatedTopics",
+          "id": "aa4c9e9d-e343-43d0-a520-fde1579d847e",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "title": "Knowledgeable People",
+            "topicId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:knowledgeablePeople",
+          "id": "09f0142e-725f-451a-a9c4-9112cfa62510",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "eaa78320-361f-459f-bbf5-724f58c68042",
+      "regionName": "sidebar",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "askCommunityLabel": "Ask a Question",
+            "buttonBgColor": "",
+            "buttonBgHoverColor": "",
+            "buttonBorderColor": "",
+            "buttonRadius": 0,
+            "buttonTextColor": "",
+            "buttonTextHoverColor": "",
+            "buttonTwoBgColor": "",
+            "buttonTwoBgHoverColor": "",
+            "buttonTwoBorderColor": "",
+            "buttonTwoRadius": 0,
+            "buttonTwoTextColor": "",
+            "buttonTwoTextHoverColor": "",
+            "confirmationMessage": "Got it!",
+            "contactSupportLabel": "Contact Support",
+            "followUpPromptLabel": "Can we close your question?",
+            "headerLabel": "Don't see what you're looking for?",
+            "isAskFollowPromptEnabled": true,
+            "isIncludeArticlesEnabled": false,
+            "isIncludeDiscussionsEnabled": true,
+            "isInitialSatisfactionPromptEnabled": true,
+            "isPublisherDeflectionEnabled": true,
+            "maxSuggestions": 5,
+            "satisfactionPromptLabel": "Did we help to answer your question?",
+            "showDetails": false,
+            "showTopics": true
+          },
+          "componentName": "siteforce:napiliFooter",
+          "id": "b8e433b6-4e4c-4714-868e-9a3c53af63ac",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "bfbd5d20-1743-484b-a5c0-9c15df4ac033",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "{!Record.Description}",
+            "title": "{!Record._Title}"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "1506d37b-330d-41de-9de9-8898748eb493",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "6fbeb8ec-e63d-4d00-80d9-9dc58f10f757",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "topic"
+}

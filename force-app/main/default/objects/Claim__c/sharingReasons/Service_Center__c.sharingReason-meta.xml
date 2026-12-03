@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingReason xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Center__c</fullName>
+    <label>Assigned Service Center</label>
+</SharingReason>

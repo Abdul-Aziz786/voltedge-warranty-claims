@@ -1,0 +1,75 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:sldsTwoCol84Layout",
+  "dataProviders": [],
+  "id": "126c5313-76b6-4373-9f5c-b5af204bdf17",
+  "label": "Home",
+  "regions": [
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "richTextValue": "             <h1 style=\"text-align: center;\">                 <b style=\"font-size: 28px; color: #1e2443;\">Welcome!</b>             </h1>             <p style=\"text-align: center;\">                 <span style=\"font-size: 20px;\">Work on leads, register deals, and track progress with analytics.</span>             </p>        "
+          },
+          "componentName": "forceCommunity:richTextInline",
+          "id": "ef1000de-e563-409c-ab82-fb4b29dabd75",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "ee99201b-f6e0-468d-8db8-86cc10b57106",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "title": "Claims assigned to your center"
+          },
+          "componentName": "c:myClaims",
+          "id": "9c744ef7-32f7-4183-b3b0-033ad97f26d8",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "d54a52ab-5c89-4289-b9b3-c06de5ebcf97",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "components": [],
+      "id": "e68a0f6d-caab-4a69-8b45-2820ebb73c55",
+      "regionName": "sidebar",
+      "type": "region"
+    },
+    {
+      "id": "bb444689-627c-4926-8d0d-17f53a3b124a",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "Home"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "7d44da5d-518d-4d40-89a4-89b817030577",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "b5b05217-2e63-471c-abb6-80bc08ee3ba9",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "home"
+}

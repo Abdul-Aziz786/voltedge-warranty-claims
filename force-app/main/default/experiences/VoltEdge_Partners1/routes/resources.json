@@ -1,0 +1,12 @@
+{
+  "activeViewId": "506350d4-d970-4c15-8689-13e1d68f83a4",
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "configurationTags": [],
+  "devName": "Resources",
+  "id": "19eb0852-fe06-431c-90a8-ed38fb60b8a6",
+  "label": "Resources",
+  "pageAccess": "UseParent",
+  "routeType": "files",
+  "type": "route",
+  "urlPrefix": "files"
+}

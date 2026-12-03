@@ -12,4 +12,4 @@ description: How to create the scratch org, deploy, load data and run tests for 
 6. Open: `sf org open -o voltedge`
    Report failures with the exact error lines; never deploy to a non-scratch org without asking.
 
-- A deploy that recompiles Apex fails while the SLA batch is scheduled: abort the job, deploy, then run `scripts/apex/schedule-jobs.apex` again.
+- A deploy that recompiles Apex fails while the SLA batch is scheduled: run `scripts/apex/unschedule-jobs.apex`, deploy, then `scripts/apex/schedule-jobs.apex`.

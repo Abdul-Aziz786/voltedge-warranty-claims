@@ -1,0 +1,11 @@
+{
+  "activeViewId": "241ba73d-10ea-473e-bbfd-2f0f93686283",
+  "appPageId": "240cbb37-d2de-40a7-b8af-d3f2a6c2b351",
+  "configurationTags": [],
+  "devName": "Group_Detail",
+  "id": "30c87b36-14bf-4813-b118-0e74a5140fc9",
+  "label": "Group Detail",
+  "routeType": "detail-0F9",
+  "type": "route",
+  "urlPrefix": "group"
+}

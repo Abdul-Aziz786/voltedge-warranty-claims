@@ -1,0 +1,27 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "94dacf14-617f-434c-926e-da0e247a4749",
+  "label": "Lead Inspection",
+  "regions": [
+    {
+      "id": "12c9ae85-a2d4-4b16-a6ad-62a41aad979d",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "id": "9450dfd8-36be-433a-9354-cff72960e53c",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "53f7f45b-d409-4954-a2a6-d8a1631c87e7",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "lead-inspection"
+}

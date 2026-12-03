@@ -1,0 +1,76 @@
+{
+  "appPageId": "240cbb37-d2de-40a7-b8af-d3f2a6c2b351",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "3923a289-c0ee-4363-ad61-2805bd2a3614",
+  "label": "Case Detail",
+  "regions": [
+    {
+      "id": "eab3efa1-eba9-46e0-b195-6a5979753503",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "recordId": "{!recordId}"
+          },
+          "componentName": "forceCommunity:recordHeadline",
+          "id": "a1362ab5-7cc8-4edc-8513-1640b9dcc6cc",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
+          "componentAttributes": {
+            "detailsTabLabel": "Details",
+            "discussionsTabLabel": "Feed",
+            "recordId": "{!recordId}",
+            "relatedTabLabel": "Related",
+            "showLegacyActivityComposer": false,
+            "tab1Type": "details",
+            "tab2Type": "related",
+            "tab3Type": "chatter",
+            "tab4Type": "none",
+            "timelineTabLabel": "Activity"
+          },
+          "componentName": "forceCommunity:recordHomeTabs",
+          "id": "f2fa541d-94cb-4b49-962f-f41e6a510b44",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "527deef0-1bfa-42a6-b6a0-e2fdc8d4840c",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "142f8200-b2fa-4b48-8387-074ab7fc65d3",
+      "regionName": "footer",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "customHeadTags": "",
+            "description": "",
+            "title": "{!Record._Object}: {!Record._Title}"
+          },
+          "componentName": "forceCommunity:seoAssistant",
+          "id": "feb0d68b-9507-4a69-a5d2-fc1e57d4f878",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "6077ef11-b50b-4b17-8500-c9b634006092",
+      "regionName": "sfdcHiddenRegion",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "detail-500"
+}

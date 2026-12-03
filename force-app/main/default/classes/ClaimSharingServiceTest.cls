@@ -1,0 +1,216 @@
+/**
+ * Contract for ClaimSharingService (owner-written). Two partner centers, each with one partner user:
+ * North serves 600001, South serves 600017. Claims route by postal code through the normal claim trigger.
+ */
+@IsTest
+private class ClaimSharingServiceTest {
+  private static final List<String> PARTNER_PERMS = new List<String>{
+    'VoltEdge_Technician'
+  };
+
+  @TestSetup
+  static void setup() {
+    System.runAs(TestDataFactory.portalAccountOwner()) {
+      Account north = TestDataFactory.serviceCenter('South');
+      north.Name = 'North Partner';
+      north.Max_Open_Work_Orders__c = 500;
+      Account south = TestDataFactory.serviceCenter('South');
+      south.Name = 'South Partner';
+      Account noPortal = TestDataFactory.serviceCenter('South');
+      noPortal.Name = 'No Portal Center';
+      insert new List<Account>{ north, south, noPortal };
+      insert new List<Service_Area__c>{
+        new Service_Area__c(
+          Service_Center__c = north.Id,
+          Postal_Code__c = '600001'
+        ),
+        new Service_Area__c(
+          Service_Center__c = south.Id,
+          Postal_Code__c = '600017'
+        ),
+        new Service_Area__c(
+          Service_Center__c = noPortal.Id,
+          Postal_Code__c = '600040'
+        )
+      };
+      TestDataFactory.partnerUser(north.Id, PARTNER_PERMS);
+      TestDataFactory.partnerUser(south.Id, PARTNER_PERMS);
+      insert TestDataFactory.customer();
+      insert TestDataFactory.product('AC');
+    }
+  }
+
+  private static List<Claim__c> insertClaims(Integer n, String postalCode) {
+    Id customerId = [
+      SELECT Id
+      FROM Account
+      WHERE IsPersonAccount = TRUE
+      LIMIT 1
+    ]
+    .Id;
+    Id productId = [SELECT Id FROM Product2 LIMIT 1].Id;
+    List<Asset> assets = new List<Asset>();
+    for (Integer i = 0; i < n; i++) {
+      assets.add(TestDataFactory.asset(customerId, productId, Date.today()));
+    }
+    insert assets;
+    List<Claim__c> claims = new List<Claim__c>();
+    for (Asset a : assets) {
+      Claim__c c = TestDataFactory.claim(customerId, a.Id);
+      c.Postal_Code__c = postalCode;
+      claims.add(c);
+    }
+    insert claims;
+    return claims;
+  }
+
+  private static Id center(String name) {
+    return [SELECT Id FROM Account WHERE Name = :name].Id;
+  }
+
+  private static User partnerOf(String centerName) {
+    return [
+      SELECT Id
+      FROM User
+      WHERE Contact.Account.Name = :centerName AND IsActive = TRUE
+      LIMIT 1
+    ];
+  }
+
+  private static Integer visibleClaims(String centerName) {
+    Integer n;
+    System.runAs(partnerOf(centerName)) {
+      n = [SELECT COUNT() FROM Claim__c];
+    }
+    return n;
+  }
+
+  private static Integer centerShares() {
+    return [
+      SELECT COUNT()
+      FROM Claim__Share
+      WHERE RowCause = :Schema.Claim__Share.RowCause.Service_Center__c
+    ];
+  }
+
+  @IsTest
+  static void assignedClaim_visibleToItsCenterOnly() {
+    Test.startTest();
+    insertClaims(1, '600001');
+    Test.stopTest();
+
+    Assert.areEqual(
+      1,
+      visibleClaims('North Partner'),
+      'Assigned center sees the claim'
+    );
+    Assert.areEqual(
+      0,
+      visibleClaims('South Partner'),
+      'Other centers must not'
+    );
+  }
+
+  @IsTest
+  static void claimMovedToAnotherCenter_accessMovesWithIt() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    Test.startTest();
+    update new Claim__c(
+      Id = claim.Id,
+      Service_Center__c = center('South Partner')
+    );
+    Test.stopTest();
+
+    Assert.areEqual(
+      0,
+      visibleClaims('North Partner'),
+      'Old center loses access'
+    );
+    Assert.areEqual(
+      1,
+      visibleClaims('South Partner'),
+      'New center gains access'
+    );
+    Assert.areEqual(1, centerShares(), 'Old share removed, not left behind');
+  }
+
+  @IsTest
+  static void claimLosesCenter_accessRemoved() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    Test.startTest();
+    update new Claim__c(
+      Id = claim.Id,
+      Service_Center__c = null,
+      Status__c = 'Needs Review'
+    );
+    Test.stopTest();
+
+    Assert.areEqual(
+      0,
+      visibleClaims('North Partner'),
+      'No center, no partner access'
+    );
+    Assert.areEqual(0, centerShares(), 'Share removed');
+  }
+
+  @IsTest
+  static void ownerChange_keepsPartnerAccess() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    User newOwner = TestDataFactory.userWithPermissionSets(
+      new List<String>{ 'VoltEdge_Support_Agent' }
+    );
+    Test.startTest();
+    update new Claim__c(Id = claim.Id, OwnerId = newOwner.Id);
+    Test.stopTest();
+
+    Assert.areEqual(
+      1,
+      visibleClaims('North Partner'),
+      'Apex managed shares survive an owner change (Manual ones do not)'
+    );
+  }
+
+  @IsTest
+  static void partnerCanUpdateWorkOrderOfSharedClaim() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    Work_Order__c wo = [
+      SELECT Id
+      FROM Work_Order__c
+      WHERE Claim__c = :claim.Id
+    ];
+    Test.startTest();
+    System.runAs(partnerOf('North Partner')) {
+      update new Work_Order__c(Id = wo.Id, Status__c = 'In Progress');
+    }
+    Test.stopTest();
+
+    Assert.areEqual(
+      'In Progress',
+      [SELECT Status__c FROM Work_Order__c WHERE Id = :wo.Id].Status__c,
+      'Edit on the claim lets the partner work its work order'
+    );
+  }
+
+  @IsTest
+  static void centerWithoutPartnerUsers_noErrorNoShare() {
+    Test.startTest();
+    insertClaims(1, '600040');
+    Test.stopTest();
+
+    Assert.areEqual(0, centerShares(), 'Nobody to share with yet');
+  }
+
+  @IsTest
+  static void bulk200_oneSharePerClaim() {
+    Test.startTest();
+    insertClaims(200, '600001');
+    Test.stopTest();
+
+    Assert.areEqual(200, centerShares(), 'One share per claim');
+    Assert.areEqual(
+      200,
+      visibleClaims('North Partner'),
+      'Partner sees all of them'
+    );
+  }
+}

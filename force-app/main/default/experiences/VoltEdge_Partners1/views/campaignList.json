@@ -1,0 +1,153 @@
+{
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "componentName": "siteforce:sldsOneColLayout",
+  "dataProviders": [],
+  "id": "96b248d1-09d1-4ee6-8626-1de70c5d6f12",
+  "label": "Campaign List",
+  "regions": [
+    {
+      "id": "e5d2a5b4-65d7-4194-8245-23d68bdfb2d2",
+      "regionName": "header",
+      "type": "region"
+    },
+    {
+      "components": [
+        {
+          "componentAttributes": {
+            "tabsetConfig": {
+              "UUID": "df23e472-23c2-435f-9c42-7929f871c248",
+              "activeTab": "tab1",
+              "tabs": [
+                {
+                  "UUID": "1db0cced-4ac1-42df-bcd5-4d3f35dea12e",
+                  "allowGuestUser": true,
+                  "locked": false,
+                  "seedComponents": [
+                    {
+                      "attributes": {
+                        "richTextValue": "                                  <p><br/></p>                                <p style=&quot;text-align:left;&quot;>                                     Use these campaigns to generate leads and grow your business                                 </p>                       "
+                      },
+                      "fqn": "forceCommunity:richTextInline"
+                    },
+                    {
+                      "attributes": {},
+                      "fqn": "forceCommunity:campaignTileList"
+                    }
+                  ],
+                  "tabKey": "tab1",
+                  "tabName": "Campaign Marketplace"
+                },
+                {
+                  "UUID": "a24495c0-331c-46bb-b611-94dc5697287a",
+                  "allowGuestUser": true,
+                  "locked": false,
+                  "seedComponents": [
+                    {
+                      "attributes": {
+                        "filterName": "Recent",
+                        "scope": "Campaign"
+                      },
+                      "fqn": "forceCommunity:objectHome"
+                    }
+                  ],
+                  "tabKey": "tab2",
+                  "tabName": "All Campaigns"
+                }
+              ],
+              "useOverflowMenu": false
+            }
+          },
+          "componentName": "forceCommunity:tabLayout",
+          "id": "df23e472-23c2-435f-9c42-7929f871c248",
+          "regions": [
+            {
+              "components": [
+                {
+                  "componentAttributes": {
+                    "richTextValue": "                                  <p><br/></p>                                <p style=&quot;text-align:left;&quot;>                                     Use these campaigns to generate leads and grow your business                                 </p>                       "
+                  },
+                  "componentName": "forceCommunity:richTextInline",
+                  "id": "ba7bc3ce-3990-4e77-8ee6-804e1b0de5db",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                },
+                {
+                  "componentAttributes": {
+                    "bodyField": "Description",
+                    "categoryField": "__",
+                    "dataFieldsConfig": "",
+                    "highlight": "__",
+                    "highlightColor": "#007DB8",
+                    "listLabel": "",
+                    "listViewName": "",
+                    "showImage": true,
+                    "sortBy": "Name",
+                    "sortOrder": "Ascending",
+                    "titleField": "Name"
+                  },
+                  "componentName": "forceCommunity:campaignTileList",
+                  "id": "45a66a20-3b7e-429e-ba48-46a548f29473",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "1db0cced-4ac1-42df-bcd5-4d3f35dea12e",
+              "regionLabel": "Campaign Marketplace",
+              "regionName": "tab1",
+              "renditionMap": {},
+              "type": "region"
+            },
+            {
+              "components": [
+                {
+                  "componentAttributes": {
+                    "enableInlineEdit": true,
+                    "filterName": "Recent",
+                    "layout": "FULL",
+                    "pageSize": 25,
+                    "scope": "Campaign",
+                    "showActionBar": true,
+                    "showChartsPanel": true,
+                    "showDisplay": "showall",
+                    "showFilterPanel": true,
+                    "showImageIcon": true,
+                    "showManualRefreshButton": true,
+                    "showObjectName": true,
+                    "showPinnedList": true,
+                    "showSearchBar": true
+                  },
+                  "componentName": "forceCommunity:objectHome",
+                  "id": "ff0e834c-0372-42b8-9b39-f17f8dd0b606",
+                  "renderPriority": "NEUTRAL",
+                  "renditionMap": {},
+                  "type": "component"
+                }
+              ],
+              "id": "a24495c0-331c-46bb-b611-94dc5697287a",
+              "regionLabel": "All Campaigns",
+              "regionName": "tab2",
+              "renditionMap": {},
+              "type": "region"
+            }
+          ],
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        }
+      ],
+      "id": "0441b6c9-8632-4760-a009-ce94e9f5cc03",
+      "regionName": "content",
+      "type": "region"
+    },
+    {
+      "id": "e8c9c1fc-93ea-4b5b-8a1c-939d89ee8580",
+      "regionName": "footer",
+      "type": "region"
+    }
+  ],
+  "themeLayoutType": "Inner",
+  "type": "view",
+  "viewType": "list-701"
+}

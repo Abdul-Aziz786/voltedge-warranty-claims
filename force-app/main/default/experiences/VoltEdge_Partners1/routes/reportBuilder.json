@@ -1,0 +1,11 @@
+{
+  "activeViewId": "d90675de-95b6-4afa-8fe4-43d1b0efa772",
+  "appPageId": "4ca3ac67-7525-4912-a86b-6b13c61d1412",
+  "configurationTags": [],
+  "devName": "Report_Builder",
+  "id": "9dd51a7a-bb65-4d86-8b1c-bf2b25536620",
+  "label": "Report Builder",
+  "routeType": "createreport",
+  "type": "route",
+  "urlPrefix": "createreport"
+}
