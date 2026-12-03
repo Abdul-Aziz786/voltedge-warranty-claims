@@ -27,10 +27,11 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] Seed data: `sf apex run -f scripts/apex/seed.apex -o voltedge` (re-run safe)
 
 ## Phase 2 — Apex foundation (Week 2–3)
-- [ ] Trigger handler framework (one trigger per object, recursion guard, bypass via Custom Permission)
-- [ ] `ErrorLogger` service + custom exceptions
-- [ ] `TestDataFactory`
-- [ ] CI: GitHub Actions — validate deploy to scratch org + run Apex tests + Code Analyzer on every PR
+- [x] Trigger handler framework (one trigger per object, recursion guard, bypass via Custom Permission)
+- [x] `ErrorLogger` via `Log_Event__e` platform event (survives rollback). Custom exceptions: added in Phase 3 when first needed
+- [x] `TestDataFactory`
+- [x] CI: `.github/workflows/ci.yml` — Code Analyzer + scratch org deploy + Apex tests on every PR to `main`
+- [ ] Add GitHub secret `DEVHUB_SFDX_AUTH_URL` (needs GitHub repo from Phase 0)
 
 ## Phase 3 — Warranty eligibility engine (Week 3)
 - [ ] On Claim insert: serial valid? in warranty? exclusions? duplicate within 30 days?

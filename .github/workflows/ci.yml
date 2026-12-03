@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Salesforce CLI and Code Analyzer
+        run: |
+          npm install --global @salesforce/cli
+          sf plugins install code-analyzer
+
+      # Fails the build on High (2) or Critical (1) findings only.
+      - name: Code Analyzer
+        run: sf code-analyzer run --workspace force-app --rule-selector Recommended --severity-threshold 2 --view table
+
+      - name: Authenticate Dev Hub
+        env:
+          DEVHUB_SFDX_AUTH_URL: ${{ secrets.DEVHUB_SFDX_AUTH_URL }}
+        run: |
+          echo "$DEVHUB_SFDX_AUTH_URL" > devhub-auth.txt
+          sf org login sfdx-url --sfdx-url-file devhub-auth.txt --alias devhub --set-default-dev-hub
+          rm devhub-auth.txt
+
+      - name: Create scratch org
+        run: sf org create scratch -f config/project-scratch-def.json -a ci -d -y 1 -w 15
+
+      - name: Deploy source
+        run: sf project deploy start -o ci -w 30
+
+      - name: Assign permission sets
+        run: sf org assign permset -n VoltEdge_Admin -o ci
+
+      - name: Run Apex tests
+        run: sf apex run test -o ci -l RunLocalTests -c -r human -w 30
+
+      - name: Delete scratch org
+        if: always()
+        run: sf org delete scratch -o ci -p || true

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Triggers</name>
+    </customPermissions>
+    <description>Temporary, for bulk data loads: bypasses all trigger handlers. Remove after the load.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>VoltEdge Data Load</label>
+</PermissionSet>
