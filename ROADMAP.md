@@ -35,7 +35,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] `ErrorLogger` via `Log_Event__e` platform event (survives rollback). Custom exceptions: added in Phase 3 when first needed
 - [x] `TestDataFactory`
 - [x] CI: `.github/workflows/ci.yml` — Code Analyzer + scratch org deploy + Apex tests on every PR to `main`
-- [ ] Add GitHub secret `DEVHUB_SFDX_AUTH_URL` (needs GitHub repo from Phase 0)
+- [ ] GitHub secrets for the JWT Dev Hub login: `DEVHUB_CLIENT_ID`, `DEVHUB_USERNAME`, `DEVHUB_JWT_KEY` (this Dev Hub issues no refresh token, so no SFDX auth URL)
 
 ## Phase 3 — Warranty eligibility engine (Week 3)
 

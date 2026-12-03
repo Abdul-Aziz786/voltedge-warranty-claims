@@ -29,13 +29,17 @@ jobs:
       - name: Code Analyzer
         run: sf code-analyzer run --workspace force-app --rule-selector Recommended --severity-threshold 5 --view table
 
+      # JWT bearer login: this Dev Hub issues no refresh token to the CLI, so there is no SFDX auth URL to store.
+      # Secrets: DEVHUB_CLIENT_ID (External Client App consumer key), DEVHUB_USERNAME, DEVHUB_JWT_KEY (private key PEM).
       - name: Authenticate Dev Hub
         env:
-          DEVHUB_SFDX_AUTH_URL: ${{ secrets.DEVHUB_SFDX_AUTH_URL }}
+          DEVHUB_CLIENT_ID: ${{ secrets.DEVHUB_CLIENT_ID }}
+          DEVHUB_USERNAME: ${{ secrets.DEVHUB_USERNAME }}
+          DEVHUB_JWT_KEY: ${{ secrets.DEVHUB_JWT_KEY }}
         run: |
-          echo "$DEVHUB_SFDX_AUTH_URL" > devhub-auth.txt
-          sf org login sfdx-url --sfdx-url-file devhub-auth.txt --alias devhub --set-default-dev-hub
-          rm devhub-auth.txt
+          printf '%s\n' "$DEVHUB_JWT_KEY" > server.key
+          sf org login jwt --client-id "$DEVHUB_CLIENT_ID" --jwt-key-file server.key --username "$DEVHUB_USERNAME" --alias devhub --set-default-dev-hub
+          rm server.key
 
       - name: Create scratch org
         run: sf org create scratch -f config/project-scratch-def.json -a ci -d -y 1 -w 15

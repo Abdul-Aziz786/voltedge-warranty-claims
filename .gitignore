@@ -52,3 +52,8 @@ $RECYCLE.BIN/
 .env.*
 supabase/.env
 supabase/.temp/
+
+# CI / JWT keys: never commit
+*.key
+*.pem
+server.key
