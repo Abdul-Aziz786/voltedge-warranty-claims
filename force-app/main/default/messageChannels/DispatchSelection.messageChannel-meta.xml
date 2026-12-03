@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Work order selected in the dispatch console; other panels react to it.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description
+    >Selected work order Id, or null when the selection is cleared.</description>
+        <fieldName>workOrderId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description
+    >Product family of the selected work order (Washer, AC, Refrigerator).</description>
+        <fieldName>productFamily</fieldName>
+    </lightningMessageFields>
+    <masterLabel>DispatchSelection</masterLabel>
+</LightningMessageChannel>

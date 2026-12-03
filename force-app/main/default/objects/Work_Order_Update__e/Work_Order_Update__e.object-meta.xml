@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description
+  >Published after a work order changes, so open dispatch consoles refresh live.</description>
+    <eventType>HighVolume</eventType>
+    <label>Work Order Update</label>
+    <pluralLabel>Work Order Updates</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

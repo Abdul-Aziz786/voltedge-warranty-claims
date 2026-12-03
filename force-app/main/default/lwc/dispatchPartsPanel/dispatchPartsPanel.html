@@ -1,0 +1,66 @@
+<template>
+  <article class="slds-card slds-card_boundary">
+    <div class="slds-card__header">
+      <h2 class="slds-text-heading_small">{labels.PARTS}</h2>
+    </div>
+    <div class="slds-card__body slds-card__body_inner">
+      <template lwc:if={error}>
+        <div class="slds-text-color_error" role="alert">{error}</div>
+      </template>
+      <template lwc:if={hasFamily}>
+        <ul class="slds-has-dividers_bottom-space">
+          <template for:each={rows} for:item="part">
+            <li key={part.id} class="slds-item">
+              <div
+                class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small"
+              >
+                <div class="slds-col slds-grow">
+                  <p class="slds-text-title_bold">{part.name}</p>
+                  <p class="slds-text-body_small slds-text-color_weak">
+                    {part.code} ·
+                    <lightning-formatted-number
+                      value={part.cost}
+                      format-style="currency"
+                      currency-code="INR"
+                    ></lightning-formatted-number>
+                  </p>
+                  <div aria-live="polite">
+                    <template lwc:if={part.loading}>
+                      <lightning-spinner
+                        alternative-text="Checking stock"
+                        size="x-small"
+                      ></lightning-spinner>
+                    </template>
+                    <template lwc:if={part.text}>
+                      <p class="slds-text-body_small stock">{part.text}</p>
+                    </template>
+                    <template lwc:if={part.stockError}>
+                      <p
+                        class="slds-text-body_small slds-text-color_error"
+                        role="alert"
+                      >
+                        {part.stockError}
+                      </p>
+                    </template>
+                  </div>
+                </div>
+                <div class="slds-col slds-no-flex">
+                  <lightning-button-icon
+                    icon-name="utility:search"
+                    alternative-text={part.checkLabel}
+                    title={part.checkLabel}
+                    data-code={part.code}
+                    onclick={handleCheckStock}
+                  ></lightning-button-icon>
+                </div>
+              </div>
+            </li>
+          </template>
+        </ul>
+      </template>
+      <template lwc:else>
+        <p class="slds-text-color_weak">{labels.PARTS_EMPTY}</p>
+      </template>
+    </div>
+  </article>
+</template>

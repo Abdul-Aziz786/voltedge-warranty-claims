@@ -1,0 +1,71 @@
+<template>
+  <article class="slds-card slds-card_boundary slds-m-bottom_small">
+    <div class="slds-card__header">
+      <h2 class="slds-text-heading_small">{labels.TECHNICIANS}</h2>
+    </div>
+    <div class="slds-card__body slds-card__body_inner slds-is-relative">
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <template lwc:if={error}>
+        <div class="slds-text-color_error" role="alert">{error}</div>
+      </template>
+      <template lwc:if={hasSelection}>
+        <lightning-input
+          type="datetime"
+          label={labels.SCHEDULED_START}
+          value={scheduledStart}
+          onchange={handleStartChange}
+          class="slds-m-bottom_small"
+        ></lightning-input>
+      </template>
+      <template lwc:else>
+        <p class="slds-text-color_weak slds-m-bottom_small">
+          {labels.SELECT_WORK_ORDER}
+        </p>
+      </template>
+      <ul class="slds-has-dividers_bottom-space">
+        <template for:each={rows} for:item="tech">
+          <li key={tech.id} class="slds-item">
+            <div
+              class="slds-grid slds-grid_vertical-align-center slds-gutters_x-small"
+            >
+              <div class="slds-col slds-grow">
+                <p class="slds-text-title_bold">{tech.name}</p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                  {tech.skillsText}
+                </p>
+                <lightning-progress-bar
+                  value={tech.percent}
+                  size="small"
+                  class="slds-m-top_xx-small"
+                ></lightning-progress-bar>
+                <p class="slds-text-body_small">
+                  {tech.load} jobs
+                  <template lwc:if={tech.blocker}>
+                    <lightning-badge
+                      label={tech.blocker}
+                      class="slds-m-left_x-small"
+                    ></lightning-badge>
+                  </template>
+                </p>
+              </div>
+              <div class="slds-col slds-no-flex">
+                <lightning-button
+                  label={labels.ASSIGN}
+                  title={tech.assignLabel}
+                  data-id={tech.id}
+                  disabled={tech.disabled}
+                  onclick={handleAssign}
+                ></lightning-button>
+              </div>
+            </div>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </article>
+</template>

@@ -1,0 +1,35 @@
+<template>
+  <article class="slds-card slds-card_boundary">
+    <div class="slds-card__header">
+      <h2 class="slds-text-heading_small">{labels.QUEUE}</h2>
+    </div>
+    <div class="slds-card__body slds-is-relative">
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <template lwc:if={error}>
+        <div class="slds-p-around_small slds-text-color_error" role="alert">
+          {error}
+        </div>
+      </template>
+      <template lwc:if={isEmpty}>
+        <p class="slds-p-around_small slds-text-color_weak">
+          {labels.QUEUE_EMPTY}
+        </p>
+      </template>
+      <template lwc:if={hasRows}>
+        <lightning-datatable
+          key-field="id"
+          data={rows}
+          columns={columns}
+          max-row-selection="1"
+          selected-rows={selectedRows}
+          onrowselection={handleRowSelection}
+        ></lightning-datatable>
+      </template>
+    </div>
+  </article>
+</template>

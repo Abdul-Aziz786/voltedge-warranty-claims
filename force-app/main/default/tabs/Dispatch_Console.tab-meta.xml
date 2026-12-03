@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Service manager dispatch console.</description>
+    <flexiPage>Dispatch_Console</flexiPage>
+    <label>Dispatch Console</label>
+    <motif>Custom98: Truck</motif>
+</CustomTab>

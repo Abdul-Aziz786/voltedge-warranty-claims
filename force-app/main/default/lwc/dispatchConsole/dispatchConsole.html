@@ -1,0 +1,55 @@
+<template>
+  <lightning-card title={labels.TITLE} icon-name="standard:service_appointment">
+    <div class="slds-p-horizontal_medium">
+      <template lwc:if={isLoading}>
+        <lightning-spinner
+          alternative-text="Loading"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <template lwc:if={error}>
+        <div class="slds-text-color_error" role="alert">{error}</div>
+      </template>
+      <template lwc:if={liveOff}>
+        <div class="slds-text-color_weak slds-m-bottom_small" role="status">
+          {labels.LIVE_OFF}
+        </div>
+      </template>
+      <lightning-combobox
+        class="center-picker slds-m-bottom_medium"
+        label={labels.SERVICE_CENTER}
+        options={centerOptions}
+        value={serviceCenterId}
+        onchange={handleCenterChange}
+      ></lightning-combobox>
+
+      <template lwc:if={serviceCenterId}>
+        <lightning-layout multiple-rows>
+          <lightning-layout-item
+            size="12"
+            large-device-size="7"
+            padding="around-small"
+          >
+            <c-dispatch-work-order-list
+              service-center-id={serviceCenterId}
+            ></c-dispatch-work-order-list>
+          </lightning-layout-item>
+          <lightning-layout-item
+            size="12"
+            large-device-size="5"
+            padding="around-small"
+          >
+            <c-dispatch-technician-panel
+              service-center-id={serviceCenterId}
+              onassigned={refreshAll}
+            ></c-dispatch-technician-panel>
+            <c-dispatch-parts-panel></c-dispatch-parts-panel>
+          </lightning-layout-item>
+        </lightning-layout>
+      </template>
+      <template lwc:else>
+        <p class="slds-text-color_weak">{labels.CHOOSE_CENTER}</p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

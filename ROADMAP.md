@@ -8,6 +8,7 @@ Each phase ends with: code merged via PR, tests passing in CI, and one "intervie
 ---
 
 ## Phase 0 — Setup (Week 1)
+
 - [x] SFDX project skeleton, git repo
 - [x] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
 - [ ] Create GitHub repo, push `main`, protect branch (PR required)
@@ -16,9 +17,11 @@ Each phase ends with: code merged via PR, tests passing in CI, and one "intervie
 - [ ] Write user stories + ERD in `docs/` (draw.io or Lucid)
 
 ## Phase 1 — Data model & security (Week 2)
+
 Full draft: `docs/data-model.md`. Standard: Account (Person + Service Center RT), Contact (Technician RT), Product2, Asset.
 Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction), `Part_Order__c`, `Reimbursement__c`,
 `Service_Area__c`, `Quality_Alert__c`, `Error_Log__c`, `Integration_Log__c`.
+
 - [x] Fields, relationships (justify master-detail vs lookup in `docs/decisions.md`), record types
 - [x] OWD: Account/Case/Opportunity + Claim **Private**; role hierarchy; permission sets (Admin, Support Agent, Service Manager, Technician, Finance)
 - [x] Custom Metadata: `Warranty_Rule__mdt`, `SLA_Setting__mdt`, `App_Setting__mdt` + records
@@ -27,6 +30,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] Seed data: `sf apex run -f scripts/apex/seed.apex -o voltedge` (re-run safe)
 
 ## Phase 2 — Apex foundation (Week 2–3)
+
 - [x] Trigger handler framework (one trigger per object, recursion guard, bypass via Custom Permission)
 - [x] `ErrorLogger` via `Log_Event__e` platform event (survives rollback). Custom exceptions: added in Phase 3 when first needed
 - [x] `TestDataFactory`
@@ -34,6 +38,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [ ] Add GitHub secret `DEVHUB_SFDX_AUTH_URL` (needs GitHub repo from Phase 0)
 
 ## Phase 3 — Warranty eligibility engine (Week 3)
+
 - [x] On Claim insert: serial valid? in warranty? exclusions? duplicate within 30 days? (`ClaimEligibilityService`)
 - [x] Rules read from `Warranty_Rule__mdt`; result: Auto-Approved / Needs Review / Rejected
 - [x] Bulk tests (200 records), negative tests, `System.runAs`
@@ -41,6 +46,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] Work Order Part: copy part price into `Unit_Cost__c`
 
 ## Phase 4 — Assignment & SLA (Week 4)
+
 - [x] Assign service center by postal code (Service_Area__c) with capacity, lowest load ratio (aggregate SOQL)
 - [x] SLA due date from `SLA_Setting__mdt` when a claim is approved
 - [x] Hourly Scheduled Batch: escalate breaches, custom notification to owner + Service Escalations group
@@ -48,6 +54,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] `scripts/apex/schedule-jobs.apex` (re-run safe)
 
 ## Phase 5 — ERP integration with Supabase (Week 5–6)
+
 - [x] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref` (`supabase/migrations`, `supabase/seed.sql`)
 - [x] Outbound: Named Credential + External Credential → stock check, place order (`ErpClient`, `place_part_order` RPC)
 - [x] Supabase secret key on the `Supabase_ERP` principal; live test passed (confirm, backorder, replay)
@@ -58,29 +65,35 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] `HttpCalloutMock` tests incl. failure + timeout (`ErpCalloutMock`, `PartOrderSubmitQueueableTest`)
 
 ## Phase 6 — Dispatch console LWC (Week 7–8)
-- [ ] Unassigned work orders, technician workload, parts status panels
-- [ ] Assign technician; LMS between panels; Platform Event for live refresh (`lightning/empApi`)
-- [ ] Loading/error states, Jest tests
+
+- [x] Unassigned work orders, technician workload, parts status panels
+- [x] Assign technician; LMS between panels; Platform Event for live refresh (`lightning/empApi`)
+- [x] Loading/error states, Jest tests
 
 ## Phase 7 — Experience Cloud portals (Week 9)
+
 - [ ] Customer portal: register product, raise claim, upload invoice/photos
 - [ ] Partner portal: service center sees only its claims
 - [ ] Apex managed sharing on reassignment (`Claim__Share`), sharing sets, guest user locked down
 
 ## Phase 8 — Reimbursement & approvals (Week 10)
+
 - [ ] Record-triggered flow: auto-approve under threshold
 - [ ] Multi-step approval process (Regional Manager → Finance)
 - [ ] Screen flow: customer accepts paid repair quote
 - [ ] Document "why Flow here, Apex there" in `docs/decisions.md`
 
 ## Phase 9 — Defect detection & analytics (Week 10)
+
 - [ ] Nightly `Database.Stateful` batch: failure rate per model/batch → Quality Alert + Platform Event
 - [ ] Reports & dashboards: SLA compliance, cost per claim, top failing models, center performance
 
 ## Phase 10 — Notifications (Week 11)
+
 - [ ] Email templates, custom notifications on assignment/escalation
 
 ## Phase 11 — Hardening & portfolio (Week 11–12)
+
 - [ ] Bulk/LDV test pass, Code Analyzer clean, coverage > 85% with real assertions
 - [ ] README: problem → solution → architecture diagram → ERD → decisions → setup steps
 - [ ] 5–7 min demo video, read-only demo user in a Developer Edition org

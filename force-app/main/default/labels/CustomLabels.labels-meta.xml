@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>DC_Title</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Title</shortDescription>
+        <value>Dispatch Console</value>
+    </labels>
+    <labels>
+        <fullName>DC_Service_Center</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Service_Center</shortDescription>
+        <value>Service center</value>
+    </labels>
+    <labels>
+        <fullName>DC_Choose_Center</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Choose_Center</shortDescription>
+        <value>Choose a service center to see its queue.</value>
+    </labels>
+    <labels>
+        <fullName>DC_Queue</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Queue</shortDescription>
+        <value>Unassigned work orders</value>
+    </labels>
+    <labels>
+        <fullName>DC_Queue_Empty</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Queue_Empty</shortDescription>
+        <value>No unassigned work orders. Everything is dispatched.</value>
+    </labels>
+    <labels>
+        <fullName>DC_Technicians</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Technicians</shortDescription>
+        <value>Technicians</value>
+    </labels>
+    <labels>
+        <fullName>DC_Select_Work_Order</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Select_Work_Order</shortDescription>
+        <value>Select a work order to assign it.</value>
+    </labels>
+    <labels>
+        <fullName>DC_Scheduled_Start</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Scheduled_Start</shortDescription>
+        <value>Scheduled start (empty = now)</value>
+    </labels>
+    <labels>
+        <fullName>DC_Assign</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Assign</shortDescription>
+        <value>Assign</value>
+    </labels>
+    <labels>
+        <fullName>DC_Assigned</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Assigned</shortDescription>
+        <value>Work order assigned</value>
+    </labels>
+    <labels>
+        <fullName>DC_Parts</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Parts</shortDescription>
+        <value>Compatible parts</value>
+    </labels>
+    <labels>
+        <fullName>DC_Parts_Empty</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Parts_Empty</shortDescription>
+        <value>Select a work order to see compatible parts.</value>
+    </labels>
+    <labels>
+        <fullName>DC_Check_Stock</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Check_Stock</shortDescription>
+        <value>Check ERP stock</value>
+    </labels>
+    <labels>
+        <fullName>DC_Error</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Error</shortDescription>
+        <value>Something went wrong</value>
+    </labels>
+    <labels>
+        <fullName>DC_Live_Off</fullName>
+        <categories>Dispatch Console</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DC_Live_Off</shortDescription>
+        <value
+    >Live updates are off. Refresh the page to see changes from other dispatchers.</value>
+    </labels>
+</CustomLabels>

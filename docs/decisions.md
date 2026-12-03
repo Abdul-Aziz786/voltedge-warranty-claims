@@ -1,19 +1,22 @@
 # Design decisions
 
 ## Data model (Phase 1) — draft
+
 See "Key decisions" in `docs/data-model.md`: custom Claim over Case (Apex sharing reasons), warranty on Asset,
 Person Accounts for customers, Work Order master-detail / Reimbursement lookup, Apex-maintained open work order count,
 unique External Ids for dedupe and idempotency.
 
 ## Phase 1 build notes
+
 - Account OWD Private forces Case and Opportunity to Private too (Salesforce rule: child OWD can't be more open than Account).
 - Junction `Unit_Cost__c` is copied, not a cross-object formula: roll-up summaries can't sum cross-object formulas, and a copy freezes the price at time of repair.
 - Record type visibility is granted through permission sets, not profiles (profiles are being phased out for permissions).
 - Smoke-tested in scratch org: roll-up (2 × 100 = 200), lookup filter rejects a business account as Customer, `Serial_Key__c` uniqueness is case-insensitive.
 
 ## Phase 2 — Apex foundation
+
 - **Trigger framework re-entry guard** skips a handler while it is already running in the transaction. Trade-off: if a
-  handler updates *other* records of the same object, those records won't get handler logic in that pass. Accepted;
+  handler updates _other_ records of the same object, those records won't get handler logic in that pass. Accepted;
   revisit with a per-record guard if a real case needs it.
 - **Bypass** two ways: per handler in code (`TriggerHandler.bypass`) and for everything via the `Bypass_Triggers`
   custom permission, granted only through the `VoltEdge_Data_Load` permission set during data loads.
@@ -24,6 +27,7 @@ unique External Ids for dedupe and idempotency.
   empty virtual methods in the base handler) are accepted style choices.
 
 ## Phase 3 — Warranty eligibility
+
 - **Runs in before insert, no DML**: the decision is written onto the records being inserted, so the whole engine
   costs 2 SOQL queries regardless of batch size (asserted in the 200-record test).
 - **Rule order** is fixed (Invalid Serial → Duplicate → Out of Warranty → Excluded Fault → Needs Review): a fraudulent
@@ -40,6 +44,7 @@ unique External Ids for dedupe and idempotency.
 - Code Analyzer flags `ApexUnitTestClassShouldHaveAsserts` on tests that assert through a helper method — false positive.
 
 ## Phase 4 — Assignment & SLA
+
 - **Routing by postal code** via `Service_Area__c` (a postal code can be served by several centers), then the
   **lowest load ratio** (open claims ÷ capacity); tie → larger center. Load = one aggregate query, then counted in
   memory so a 200-claim insert spreads across centers correctly. Total for eligibility + routing: 4 queries per insert.
@@ -59,6 +64,7 @@ unique External Ids for dedupe and idempotency.
   notification is logged and never undoes the flag. `SLA_Setting__mdt.Escalation_Email__c` is not used yet.
 
 ## Phase 5 — ERP (Supabase)
+
 - **RLS on, zero policies**: the public anon key can read nothing. Only the server-side secret key (held in a Salesforce
   External Credential) bypasses RLS. Supabase's linter reports "RLS enabled, no policy" as INFO — intended.
 - **`order_ref` is UNIQUE** in `part_orders`: the database itself rejects a second order for the same Salesforce
@@ -98,3 +104,31 @@ unique External Ids for dedupe and idempotency.
 - **Live round trip (2026-12-03)**: `ship_part_order` in Supabase → trigger → Edge Function → OAuth client credentials →
   Apex REST → `PO-000000` Shipped with tracking in Salesforce within seconds, logged as the "VoltEdge ERP Integration"
   user; `deliver_shipment` → Delivered the same way. ERP stock decremented (on_hand 1→0, reserved 1→0).
+
+## Phase 6 — Dispatch console
+
+- **Work orders are created by the claim trigger**, not by the dispatcher: a claim that becomes Assigned gets one
+  Unassigned work order (`WorkOrderService`, after insert/update, system mode because the claim's editor may not own
+  work orders). If the claim moves to another center, its open work orders lose the technician and go back to Unassigned.
+  One query; existing bulk tests now allow 5 queries for a 200-claim insert.
+- **Assignment rules live in the controller** (`DispatchConsoleController.assignTechnician`): `FOR UPDATE` on the work
+  order so two dispatchers can't both win; then still Unassigned, technician active, same center as the claim, skilled for
+  the product family, below `Max_Daily_Jobs__c`. Errors are `AuraHandledException` with a readable message.
+- **User mode everywhere in the console**, except the technician load count (load must include work orders the manager
+  can't see). Gotcha: `update as user` on a record that still carries the queried master-detail field fails with
+  "fields inaccessible: Claim__c" — update a fresh sObject with only the changed fields.
+- **Live refresh**: `WorkOrderTrigger` publishes `Work_Order_Update__e` (Publish After Commit, so no event for a rolled-back
+  save); the console subscribes with `lightning/empApi` and refreshes the queue and technician panels. If streaming
+  fails, a banner says live updates are off.
+- **Lightning Message Service** (`DispatchSelection`) carries the selected work order and product family from the queue to
+  the technician and parts panels; the panels don't know about each other.
+- **Visibility for managers**: Account and Contact were Private, so service managers saw no centers or technicians.
+  Added an Account criteria-based sharing rule (record type Service Center → Read for the Service Operations Director role
+  and below) and set Contact to Controlled by Parent (technicians follow their center). Gotchas: criteria-based rules are
+  not applied in Apex tests, so the test inserts the equivalent `AccountShare`; and `EntityDefinition` kept reporting
+  Contact as Private after the change, while `ContactShare` became read-only (proof it applied).
+- **Deploy gotcha**: a deploy that recompiles Apex fails while `ClaimSlaEscalationBatch` is scheduled. Abort the job,
+  deploy, then run `scripts/apex/schedule-jobs.apex` again.
+- **Demo data**: `scripts/apex/demo-claims.apex` inserts one claim per in-warranty seed asset (max 8, re-runnable).
+- **Live check (2026-12-03)**: Chennai queue showed 4 work orders; Arun was flagged "No AC skill"; assigning to Ravi showed
+  the toast, removed the order and set his load to 1/4; ERP stock for the inverter compressor came back CHN 5 · DEL 0 · MUM 4.
