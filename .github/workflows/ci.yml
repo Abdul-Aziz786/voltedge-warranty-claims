@@ -37,9 +37,10 @@ jobs:
           DEVHUB_USERNAME: ${{ secrets.DEVHUB_USERNAME }}
           DEVHUB_JWT_KEY: ${{ secrets.DEVHUB_JWT_KEY }}
         run: |
-          printf '%s\n' "$DEVHUB_JWT_KEY" > server.key
-          sf org login jwt --client-id "$DEVHUB_CLIENT_ID" --jwt-key-file server.key --username "$DEVHUB_USERNAME" --alias devhub --set-default-dev-hub
-          rm server.key
+          # The CLI reuses this key file to log in to the new scratch org, so it stays until the job ends.
+          printf '%s\n' "$DEVHUB_JWT_KEY" > "$RUNNER_TEMP/server.key"
+          chmod 600 "$RUNNER_TEMP/server.key"
+          sf org login jwt --client-id "$DEVHUB_CLIENT_ID" --jwt-key-file "$RUNNER_TEMP/server.key" --username "$DEVHUB_USERNAME" --alias devhub --set-default-dev-hub
 
       - name: Create scratch org
         run: sf org create scratch -f config/project-scratch-def.json -a ci -d -y 1 -w 15
@@ -65,4 +66,6 @@ jobs:
 
       - name: Delete scratch org
         if: always()
-        run: sf org delete scratch -o ci -p || true
+        run: |
+          sf org delete scratch -o ci -p || true
+          rm -f "$RUNNER_TEMP/server.key"
