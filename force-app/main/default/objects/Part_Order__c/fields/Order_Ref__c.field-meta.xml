@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Ref__c</fullName>
+    <label>Order Ref</label>
+    <type>Text</type>
+    <inlineHelpText>Idempotency key shared with the ERP.</inlineHelpText>
+    <length>40</length>
+    <required>false</required>
+    <externalId>true</externalId>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+</CustomField>

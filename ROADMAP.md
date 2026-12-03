@@ -9,19 +9,21 @@ Each phase ends with: code merged via PR, tests passing in CI, and one "intervie
 
 ## Phase 0 — Setup (Week 1)
 - [x] SFDX project skeleton, git repo
-- [ ] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
+- [x] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
 - [ ] Create GitHub repo, push `main`, protect branch (PR required)
-- [ ] Create scratch org: `sf org create scratch -f config/project-scratch-def.json -a voltedge -d -y 30`
+- [x] Create scratch org: `sf org create scratch -f config/project-scratch-def.json -a voltedge -d -y 30`
 - [ ] Supabase project created (ERP mock) — tables come in Phase 5
 - [ ] Write user stories + ERD in `docs/` (draw.io or Lucid)
 
 ## Phase 1 — Data model & security (Week 2)
-Objects: `Product_Model__c`, `Registered_Product__c`, `Warranty_Policy__c`, `Claim__c`, `Service_Center__c`,
-`Technician__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction), `Reimbursement__c`,
-`Error_Log__c`, `Integration_Log__c`.
-- [ ] Fields, relationships (justify master-detail vs lookup in `docs/decisions.md`), record types
-- [ ] OWD: Claim/Work Order **Private**; role hierarchy; permission sets (Agent, Service Center Manager, Technician, Finance)
-- [ ] Custom Metadata: `Warranty_Rule__mdt`, `SLA_Setting__mdt`
+Full draft: `docs/data-model.md`. Standard: Account (Person + Service Center RT), Contact (Technician RT), Product2, Asset.
+Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction), `Part_Order__c`, `Reimbursement__c`,
+`Service_Area__c`, `Quality_Alert__c`, `Error_Log__c`, `Integration_Log__c`.
+- [x] Fields, relationships (justify master-detail vs lookup in `docs/decisions.md`), record types
+- [x] OWD: Account/Case/Opportunity + Claim **Private**; role hierarchy; permission sets (Admin, Support Agent, Service Manager, Technician, Finance)
+- [x] Custom Metadata: `Warranty_Rule__mdt`, `SLA_Setting__mdt`, `App_Setting__mdt` + records
+- [x] Lightning app "VoltEdge Service", tabs, page layouts
+- [ ] Add custom fields to standard object page layouts (Account, Contact, Asset, Product2)
 - [ ] Seed data plan (`data/` + `sf data import tree`)
 
 ## Phase 2 — Apex foundation (Week 2–3)

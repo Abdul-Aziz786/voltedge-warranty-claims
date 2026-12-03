@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order__c</fullName>
+    <label>Work Order</label>
+    <type>Lookup</type>
+    <referenceTo>Work_Order__c</referenceTo>
+    <relationshipName>Reimbursements</relationshipName>
+    <relationshipLabel>Reimbursements</relationshipLabel>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <required>true</required>
+</CustomField>

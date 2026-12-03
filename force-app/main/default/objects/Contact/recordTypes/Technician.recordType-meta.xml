@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technician</fullName>
+    <active>true</active>
+    <label>Technician</label>
+    <description>Service center technician.</description>
+    <picklistValues>
+        <picklist>Skills__c</picklist>
+        <values>
+            <fullName>Washer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refrigerator</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>
