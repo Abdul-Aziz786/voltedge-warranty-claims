@@ -376,7 +376,9 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
 ### Bulk/LDV and coverage
 
 - Every trigger path has a 200-record test, and the claim insert path asserts a fixed query count (11) for 200 claims.
-  All queries on Claim, Asset and Work Order filter on Ids, lookups or indexed External Ids.
+  Trigger-path queries filter on Ids or lookups. The batches are the large-volume readers: the SLA batch filters on
+  `SLA_Due__c` + status (a custom index on `SLA_Due__c` is worth requesting at real volume) and the defect batch reads
+  every asset with a batch number by design, through a QueryLocator. Not load-tested beyond 200-record tests.
 - 143 Apex tests, 92% org coverage; lowest own class is `ClaimReassignmentQueueable`. 23 Jest tests.
 - Still open: a scheduled share recalculation for claims assigned before a center had partner users (a batch; owner's
   to write). The backfill script `scripts/apex/recalc-claim-shares.apex` covers it manually.
