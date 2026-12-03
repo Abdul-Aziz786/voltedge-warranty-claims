@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Center_Name__c</fullName>
+    <label>Service Center Name</label>
+    <description
+  >For email templates: Classic merge fields can't follow the Service_Center__c lookup.</description>
+    <formula>Service_Center__r.Name</formula>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

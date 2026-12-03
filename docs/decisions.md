@@ -298,3 +298,45 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
   access yet.
 - Live run (2026-12-03): completed with 0 errors and 0 alerts. Correct for this org: every demo manufacturing batch has
   a single unit, below the 20-unit minimum.
+
+## Phase 10 — Notifications
+
+### Apex, not Flow, for the emails
+
+- `ClaimNotificationService`, called by `ClaimTriggerHandler` after insert and after update (after sharing sync).
+  An email action per record in a record-triggered flow is a separate send; Apex builds every message of the
+  transaction and sends them in **one** `Messaging.sendEmail(emails, false)` call (the limit is 10 calls per
+  transaction). The 200-claim test proves one call.
+- Which email: `Claim_Assigned` when the claim gets or changes its service center, `Claim_Rejected` when it becomes
+  Rejected, `Paid_Repair_Quote` when the quote becomes Offered (wins over the others in the same save). An unrelated
+  edit sends nothing.
+- Templates are Classic custom HTML templates in the `VoltEdge Customer Emails` folder, sent to the customer's
+  PersonContact with the claim as `whatId`. Classic merge fields can't follow lookups, so `Claim__c.Service_Center_Name__c`
+  is a formula field for the template. `saveAsActivity` is off: the claim history already shows the change.
+- Customers without an email are skipped. `reserveSingleEmailCapacity` fails fast on the daily limit.
+
+### Nothing may fail the claim save
+
+- Sends use partial success and everything sits in try/catch. Failures are logged **once per kind per transaction**
+  (count plus up to 5 examples), not once per claim: each `ErrorLogger` entry is a Publish Immediately event, and
+  per-claim logging of a mass failure hit "Too many Publish Immediate DML: 151" at 200 claims.
+
+### Partner notifications
+
+- Custom notification type `Claim_Assigned` (desktop + mobile) to every active partner user of the new center, linked to
+  the claim. A center not on the portal yet gets only the customer email.
+- Query cost: 4 fixed queries (templates, claims with customers, notification type, partner users), whatever the batch
+  size. The bulk budget in `ClaimAssignmentServiceTest` went from 7 to 11.
+
+### SLA escalation digest
+
+- `ClaimSlaEscalationBatch` (Phase 4) now also emails one plain-text digest per escalation inbox per chunk. The inbox
+  comes from `SLA_Setting__mdt.Escalation_Email__c` for the claim's priority (`getAll()`, no SOQL). The existing
+  custom notification to owner + Service Escalations stays.
+
+### Live check (2026-12-04)
+
+- Rollback probe: moving CLM-000005 to Delhi Appliance Care saved, queued the `Claim_Assigned` email with the real
+  merge values (customer, product, serial, center, SLA due) in one `sendEmail` call, and logged nothing. It was rolled
+  back, so no email went out.
+- Full suite: 139/139.

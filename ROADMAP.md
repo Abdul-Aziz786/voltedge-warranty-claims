@@ -91,7 +91,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 
 ## Phase 10 — Notifications (Week 11)
 
-- [ ] Email templates, custom notifications on assignment/escalation
+- [x] Email templates, custom notifications on assignment/escalation
 
 ## Phase 11 — Hardening & portfolio (Week 11–12)
 

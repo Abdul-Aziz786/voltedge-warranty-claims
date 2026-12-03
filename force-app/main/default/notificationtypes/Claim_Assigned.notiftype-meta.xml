@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Claim Assigned</customNotifTypeName>
+    <description
+  >A warranty claim was assigned to the recipient's service center.</description>
+    <desktop>true</desktop>
+    <masterLabel>Claim Assigned</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

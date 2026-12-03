@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description
+  >Sent by ClaimNotificationService when a claim gets (or changes) its service center.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Claim Assigned</name>
+    <style>none</style>
+    <subject>Your claim {!Claim__c.Name} is approved and assigned</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

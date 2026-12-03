@@ -80,25 +80,26 @@ Custom fields (Service Center only):
 
 ### Claim__c — the core record
 
-| Field                   | Type                                           | Notes                                                                                                   |
-| ----------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Name                    | Auto Number `CLM-{000000}`                     |                                                                                                         |
-| `Customer__c`           | Lookup(Account), required                      |                                                                                                         |
-| `Asset__c`              | Lookup(Asset), required                        |                                                                                                         |
-| `Service_Center__c`     | Lookup(Account), filtered to Service Center RT | Drives Apex sharing                                                                                     |
-| `Fault_Category__c`     | Picklist                                       | Not Cooling, Leakage, Electrical, Noise, Physical Damage, Other                                         |
-| `Description__c`        | Long Text                                      |                                                                                                         |
-| `Status__c`             | Picklist                                       | New → Eligibility Check → Approved / Needs Review / Rejected → Assigned → In Repair → Resolved → Closed |
-| `Eligibility_Result__c` | Picklist                                       | Auto-Approved, Needs Review, Rejected                                                                   |
-| `Rejection_Reason__c`   | Picklist                                       | Out of Warranty, Excluded Fault, Duplicate, Invalid Serial                                              |
-| `Claim_Type__c`         | Picklist                                       | In Warranty, Paid Repair                                                                                |
-| `Quote_Amount__c`       | Currency                                       | Paid repair price offered on a rejected claim                                                           |
-| `Quote_Status__c`       | Picklist                                       | Offered, Accepted, Declined (customer answers in the portal)                                            |
-| `SLA_Breached__c`       | Formula (Number)                               | 1 when escalated, so reports can sum breaches                                                           |
-| `Priority__c`           | Picklist                                       | High, Medium, Low                                                                                       |
-| `SLA_Due__c`            | Date/Time                                      | From `SLA_Setting__mdt`                                                                                 |
-| `Escalated__c`          | Checkbox                                       | Set by SLA batch                                                                                        |
-| `Postal_Code__c`        | Text(10)                                       | Service address, used for assignment                                                                    |
+| Field                    | Type                                           | Notes                                                                                                   |
+| ------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Name                     | Auto Number `CLM-{000000}`                     |                                                                                                         |
+| `Customer__c`            | Lookup(Account), required                      |                                                                                                         |
+| `Asset__c`               | Lookup(Asset), required                        |                                                                                                         |
+| `Service_Center__c`      | Lookup(Account), filtered to Service Center RT | Drives Apex sharing                                                                                     |
+| `Fault_Category__c`      | Picklist                                       | Not Cooling, Leakage, Electrical, Noise, Physical Damage, Other                                         |
+| `Description__c`         | Long Text                                      |                                                                                                         |
+| `Status__c`              | Picklist                                       | New → Eligibility Check → Approved / Needs Review / Rejected → Assigned → In Repair → Resolved → Closed |
+| `Eligibility_Result__c`  | Picklist                                       | Auto-Approved, Needs Review, Rejected                                                                   |
+| `Rejection_Reason__c`    | Picklist                                       | Out of Warranty, Excluded Fault, Duplicate, Invalid Serial                                              |
+| `Claim_Type__c`          | Picklist                                       | In Warranty, Paid Repair                                                                                |
+| `Quote_Amount__c`        | Currency                                       | Paid repair price offered on a rejected claim                                                           |
+| `Quote_Status__c`        | Picklist                                       | Offered, Accepted, Declined (customer answers in the portal)                                            |
+| `SLA_Breached__c`        | Formula (Number)                               | 1 when escalated, so reports can sum breaches                                                           |
+| `Service_Center_Name__c` | Formula (Text)                                 | `Service_Center__r.Name`, for the customer email templates (merge fields can't follow lookups)          |
+| `Priority__c`            | Picklist                                       | High, Medium, Low                                                                                       |
+| `SLA_Due__c`             | Date/Time                                      | From `SLA_Setting__mdt`                                                                                 |
+| `Escalated__c`           | Checkbox                                       | Set by SLA batch                                                                                        |
+| `Postal_Code__c`         | Text(10)                                       | Service address, used for assignment                                                                    |
 
 ### Work_Order__c — one repair visit
 
