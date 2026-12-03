@@ -22,3 +22,19 @@ unique External Ids for dedupe and idempotency.
 - **TestDataFactory returns unsaved records** so tests control DML and can build 200-record bulk sets.
 - **CI gate** fails on High/Critical Code Analyzer findings only; Moderate findings (e.g. test-method underscores,
   empty virtual methods in the base handler) are accepted style choices.
+
+## Phase 3 — Warranty eligibility
+- **Runs in before insert, no DML**: the decision is written onto the records being inserted, so the whole engine
+  costs 2 SOQL queries regardless of batch size (asserted in the 200-record test).
+- **Rule order** is fixed (Invalid Serial → Duplicate → Out of Warranty → Excluded Fault → Needs Review): a fraudulent
+  or duplicate claim is labelled as such even if it is also expired.
+- **`WITH SYSTEM_MODE` for the duplicate and asset queries**, deliberately: eligibility must not depend on who submits.
+  A portal customer or agent can't see other people's claims (Claim OWD Private), but those still count as duplicates.
+  Proven by `evaluate_agentCannotSeeExistingClaim_stillDetectsDuplicate`.
+- **Duplicate = non-rejected claim on the same asset within the window**, including another claim in the same insert.
+  Rejected claims don't block a corrected re-submission.
+- **Warranty end date**: filled on insert only when blank (extended warranties sold at purchase), recalculated on update
+  only when PurchaseDate/Product changes, so manual extensions survive unrelated edits.
+- **TestDataFactory unique values** use a random per-transaction prefix: static counters reset between `@TestSetup`
+  and each test method, which caused a DUPLICATE_VALUE on `Serial_Key__c` in the bulk test.
+- Code Analyzer flags `ApexUnitTestClassShouldHaveAsserts` on tests that assert through a helper method — false positive.

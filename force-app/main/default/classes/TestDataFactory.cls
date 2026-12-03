@@ -6,10 +6,13 @@
 @IsTest
 public class TestDataFactory {
     private static Integer counter = 0;
+    // Static state resets between @TestSetup and each test method, so a plain counter would repeat
+    // values already used by setup records and break unique fields. A random prefix per transaction prevents that.
+    private static final String RUN = EncodingUtil.convertToHex(Crypto.generateAesKey(128)).left(6);
 
     private static String nextId() {
         counter++;
-        return String.valueOf(counter);
+        return RUN + counter;
     }
 
     public static Account serviceCenter(String region) {

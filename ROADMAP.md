@@ -34,9 +34,11 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [ ] Add GitHub secret `DEVHUB_SFDX_AUTH_URL` (needs GitHub repo from Phase 0)
 
 ## Phase 3 — Warranty eligibility engine (Week 3)
-- [ ] On Claim insert: serial valid? in warranty? exclusions? duplicate within 30 days?
-- [ ] Rules read from `Warranty_Rule__mdt`; result: Auto-Approved / Needs Review / Rejected
-- [ ] Bulk tests (200 records), negative tests, `System.runAs`
+- [x] On Claim insert: serial valid? in warranty? exclusions? duplicate within 30 days? (`ClaimEligibilityService`)
+- [x] Rules read from `Warranty_Rule__mdt`; result: Auto-Approved / Needs Review / Rejected
+- [x] Bulk tests (200 records), negative tests, `System.runAs`
+- [x] Asset trigger: `Serial_Key__c` + `Warranty_End_Date__c` from rules (`AssetWarrantyService`)
+- [x] Work Order Part: copy part price into `Unit_Cost__c`
 
 ## Phase 4 — Assignment & SLA (Week 4)
 - [ ] Assign nearest Service Center by region with capacity (aggregate SOQL on open workload)
