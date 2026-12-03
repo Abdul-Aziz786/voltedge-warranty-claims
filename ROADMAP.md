@@ -50,7 +50,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 ## Phase 5 — ERP integration with Supabase (Week 5–6)
 - [x] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref` (`supabase/migrations`, `supabase/seed.sql`)
 - [x] Outbound: Named Credential + External Credential → stock check, place order (`ErpClient`, `place_part_order` RPC)
-- [ ] Enter Supabase secret key on the `Supabase_ERP` principal, then live end-to-end test
+- [x] Supabase secret key on the `Supabase_ERP` principal; live test passed (confirm, backorder, replay)
 - [ ] Inbound: `@RestResource` `/erp/shipment`, Connected App with OAuth Client Credentials
 - [ ] Supabase Edge Function / DB webhook calls Salesforce on shipment update
 - [x] Retry with Queueable (exponential backoff), log to `Integration_Log__c`, idempotent on `order_ref`

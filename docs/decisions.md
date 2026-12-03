@@ -79,3 +79,8 @@ unique External Ids for dedupe and idempotency.
 - **50 orders per queueable run** (limit is 100 callouts per transaction); the rest chains on.
 - Test fix: tests can see real scheduled jobs and job names are unique, so the schedule test aborts the existing job first
   (rolled back after the test).
+- **Live test (2026-12-03)**: two orders for the last Drum Motor in CHN → first Confirmed, second Backordered; resending
+  the first `order_ref` returned `replayed: true` with no new row and no extra reservation.
+- Gotcha: External Credential custom headers that use `{!$Credential...}` need **Allow Formulas in HTTP Header** on the
+  Named Credential; without it the literal formula is sent and Supabase answers 401 "Invalid API key".
+- Gotcha: a 200 with `[]` meant the publishable key was saved — RLS hid every row. Only the `sb_secret_` key bypasses RLS.
