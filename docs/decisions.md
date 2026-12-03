@@ -406,3 +406,19 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
 - Live (2026-12-04):
   - First run: completed, 0 errors, all 7 shares unchanged (same Ids).
   - Then I deleted CLM-000002's share by hand; the next run restored it (Edit, Chennai partner group).
+
+### CI on a fresh org (2026-12-04)
+
+- **JWT login to the Dev Hub.** This Dev Hub issues no refresh token to the CLI, so there is no SFDX auth URL to store.
+  CI logs in with `sf org login jwt` and three secrets: `DEVHUB_CLIENT_ID`, `DEVHUB_USERNAME`, `DEVHUB_JWT_KEY`.
+- **It has to be a classic Connected App** ("VoltEdge CI Connected App", certificate CN=voltedge-ci, admin-approved
+  System Administrator). With a JWT Dev Hub login, `org create scratch` installs the hub's app into the new scratch
+  org and logs in to it with the same key. A local External Client App can't be copied that way (error C-1016).
+- **The key file stays for the whole job** (`$RUNNER_TEMP`, removed in the always-run cleanup step): the CLI reuses its
+  path to log in to the scratch org.
+- **Fresh orgs start with public sharing defaults.** Deploying Private / Controlled by Parent triggers an asynchronous
+  recalculation, and tests run straight after the deploy still saw the old defaults (2 of 148 failed). Fix:
+  - `objectSettings` in the scratch org definition applies the defaults at org creation;
+  - the CI deploy retries while that recalculation is still running ("sharing calculation ... already in progress"),
+    and fails at once on any other error.
+- First green run: fresh org, deploy, 148/148 tests, 93% coverage.
