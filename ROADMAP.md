@@ -23,8 +23,8 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] OWD: Account/Case/Opportunity + Claim **Private**; role hierarchy; permission sets (Admin, Support Agent, Service Manager, Technician, Finance)
 - [x] Custom Metadata: `Warranty_Rule__mdt`, `SLA_Setting__mdt`, `App_Setting__mdt` + records
 - [x] Lightning app "VoltEdge Service", tabs, page layouts
-- [ ] Add custom fields to standard object page layouts (Account, Contact, Asset, Product2)
-- [ ] Seed data plan (`data/` + `sf data import tree`)
+- [x] Add custom fields to standard object page layouts (Account, Contact, Asset, Product2)
+- [x] Seed data: `sf apex run -f scripts/apex/seed.apex -o voltedge` (re-run safe)
 
 ## Phase 2 — Apex foundation (Week 2–3)
 - [ ] Trigger handler framework (one trigger per object, recursion guard, bypass via Custom Permission)
