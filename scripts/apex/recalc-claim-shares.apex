@@ -1,6 +1,4 @@
-// One-off: share already-assigned claims with their center's partner users (claims assigned before the center had
-// any partner user, or before ClaimSharingService existed). Safe to re-run: an identical share is not duplicated.
-List<Claim__c> claims = [SELECT Id, Service_Center__c FROM Claim__c WHERE Service_Center__c != null];
-ClaimSharingService.syncShares(claims, null);
-System.debug('Claims checked: ' + claims.size() + ', center shares now: '
-    + [SELECT COUNT() FROM Claim__Share WHERE RowCause = 'Service_Center__c']);
+// Runs the claim share recalculation now (it also runs nightly at 3:00). Safe to re-run: only wrong or missing
+// shares change. Check the result in Setup > Apex Jobs, then Error_Log__c for any claim that couldn't be shared.
+Id jobId = Database.executeBatch(new ClaimShareRecalcBatch(), 200);
+System.debug('Started ClaimShareRecalcBatch: ' + jobId);

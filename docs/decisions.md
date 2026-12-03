@@ -154,8 +154,8 @@ unique External Ids for dedupe and idempotency.
   Null centers are removed before `PortalAccountId IN :centers` (a null there matches every internal role).
   Cost: 2 extra queries per claim transaction (bulk tests now allow 7, still fixed for 200 claims).
 - **Backfill**: claims assigned before a center had partner users have no share; `scripts/apex/recalc-claim-shares.apex`
-  shares them (run once in this org: 8 claims, 6 shares — Mumbai has no partner users). A scheduled recalculation is a
-  later hardening item.
+  shares them (run once in this org: 8 claims, 6 shares — Mumbai has no partner users). Since Phase 11 the nightly
+  `ClaimShareRecalcBatch` does this automatically.
 - **Account Role Optimization turned off** (`SharingSettings.enableAccountRoleOptimization = false`). With it on, an
   account's first partner user gets a per-user "Person Account" role with no `PortalAccountId`, and account roles only
   appear with a second user — so "share to the center's role group" silently shares with nobody. Off = stable account
@@ -379,6 +379,30 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
   Trigger-path queries filter on Ids or lookups. The batches are the large-volume readers: the SLA batch filters on
   `SLA_Due__c` + status (a custom index on `SLA_Due__c` is worth requesting at real volume) and the defect batch reads
   every asset with a batch number by design, through a QueryLocator. Not load-tested beyond 200-record tests.
-- 143 Apex tests, 92% org coverage; lowest own class is `ClaimReassignmentQueueable`. 23 Jest tests.
-- Still open: a scheduled share recalculation for claims assigned before a center had partner users (a batch; owner's
-  to write). The backfill script `scripts/apex/recalc-claim-shares.apex` covers it manually.
+- 148 Apex tests, 93% org coverage; lowest own class is `ClaimReassignmentQueueable`. 23 Jest tests.
+
+### Nightly share recalculation
+
+- `ClaimShareRecalcBatch` (written by Claude at the owner's request), daily at 3:00 after the defect batch, scheduled by
+  `scripts/apex/schedule-jobs.apex`. `scripts/apex/recalc-claim-shares.apex` now just starts it.
+- The logic is `ClaimSharingService.recalculate()`, next to the existing share code (one place knows how a claim is
+  shared). Per claim it compares the existing `Service_Center__c` shares with the one it should have:
+  - adds the missing share;
+  - deletes shares to any other group, or every share when the claim has no center;
+  - leaves a correct share alone, so a healthy org sees no delete/re-create churn. Manual and Owner shares are never
+    read or touched.
+- Repairs: claims assigned before their center had partner users, failed `Claim_Share_Request__e` publishes, shares
+  removed by hand.
+- Scope is every claim, center-less ones included (a stale share there must go), through a QueryLocator. 3 queries per
+  chunk of 200.
+- Inserts use partial success: a claim that can't take a share (e.g. still owned by a high-volume portal user) is logged
+  and doesn't block the chunk.
+- Tests (in `ClaimSharingServiceTest`, reusing its centers):
+  - center joins the portal later, so its old claims get shared;
+  - a wrong share and a stale share are removed;
+  - healthy shares keep the same row Ids;
+  - Manual shares are kept;
+  - the schedule runs at 3:00.
+- Live (2026-12-04):
+  - First run: completed, 0 errors, all 7 shares unchanged (same Ids).
+  - Then I deleted CLM-000002's share by hand; the next run restored it (Edit, Chennai partner group).

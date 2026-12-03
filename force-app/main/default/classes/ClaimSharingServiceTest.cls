@@ -298,4 +298,157 @@ private class ClaimSharingServiceTest {
       );
     }
   }
+
+  // ---- Recalculation (ClaimShareRecalcBatch -> ClaimSharingService.recalculate)
+
+  private static void runRecalc() {
+    Test.startTest();
+    Database.executeBatch(new ClaimShareRecalcBatch(), 2000); // tests run a single execute()
+    Test.stopTest();
+  }
+
+  private static Id shareGroupOf(Id claimId) {
+    return [
+      SELECT UserOrGroupId
+      FROM Claim__Share
+      WHERE
+        ParentId = :claimId
+        AND RowCause = :Schema.Claim__Share.RowCause.Service_Center__c
+    ]
+    .UserOrGroupId;
+  }
+
+  @IsTest
+  static void recalc_centerJoinsPortalLater_oldClaimsShared() {
+    insertClaims(2, '600040');
+    Assert.areEqual(0, centerShares(), 'Setup: nobody to share with yet');
+    System.runAs(new User(Id = UserInfo.getUserId())) {
+      TestDataFactory.partnerUser(center('No Portal Center'), PARTNER_PERMS);
+    }
+    runRecalc();
+    Assert.areEqual(
+      2,
+      centerShares(),
+      'Both claims shared once the center has partner users'
+    );
+    Assert.areEqual(
+      2,
+      visibleClaims('No Portal Center'),
+      'The new partner user sees them'
+    );
+  }
+
+  @IsTest
+  static void recalc_wrongAndStaleShares_removed() {
+    Claim__c north = insertClaims(1, '600001')[0];
+    Claim__c south = insertClaims(1, '600017')[0];
+    Claim__c noCenter = insertClaims(1, '600001')[0];
+    update new Claim__c(
+      Id = noCenter.Id,
+      Service_Center__c = null,
+      Status__c = 'Needs Review'
+    );
+    Id northGroup = shareGroupOf(north.Id);
+    Id southGroup = shareGroupOf(south.Id);
+    // Damage: North's claim also shared to South, and the center-less claim still shared to North.
+    insert new List<Claim__Share>{
+      new Claim__Share(
+        ParentId = north.Id,
+        UserOrGroupId = southGroup,
+        AccessLevel = 'Edit',
+        RowCause = Schema.Claim__Share.RowCause.Service_Center__c
+      ),
+      new Claim__Share(
+        ParentId = noCenter.Id,
+        UserOrGroupId = northGroup,
+        AccessLevel = 'Edit',
+        RowCause = Schema.Claim__Share.RowCause.Service_Center__c
+      )
+    };
+    runRecalc();
+    Assert.areEqual(
+      northGroup,
+      shareGroupOf(north.Id),
+      'Only its own center remains'
+    );
+    Assert.areEqual(southGroup, shareGroupOf(south.Id), 'Untouched');
+    Assert.areEqual(
+      2,
+      centerShares(),
+      'Center-less claim lost its stale share'
+    );
+    Assert.areEqual(
+      1,
+      visibleClaims('South Partner'),
+      'South sees only its own claim'
+    );
+  }
+
+  @IsTest
+  static void recalc_healthyShares_notRewritten() {
+    insertClaims(3, '600001');
+    Set<Id> before = new Map<Id, Claim__Share>(
+        [
+          SELECT Id
+          FROM Claim__Share
+          WHERE RowCause = :Schema.Claim__Share.RowCause.Service_Center__c
+        ]
+      )
+      .keySet();
+    runRecalc();
+    Set<Id> after = new Map<Id, Claim__Share>(
+        [
+          SELECT Id
+          FROM Claim__Share
+          WHERE RowCause = :Schema.Claim__Share.RowCause.Service_Center__c
+        ]
+      )
+      .keySet();
+    Assert.areEqual(3, after.size(), 'One share per claim');
+    Assert.areEqual(before, after, 'Same rows: nothing deleted and re-created');
+  }
+
+  @IsTest
+  static void recalc_manualShareKept() {
+    Claim__c claim = insertClaims(1, '600001')[0];
+    User agent = TestDataFactory.userWithPermissionSets(
+      new List<String>{ 'VoltEdge_Support_Agent' }
+    );
+    insert new Claim__Share(
+      ParentId = claim.Id,
+      UserOrGroupId = agent.Id,
+      AccessLevel = 'Read',
+      RowCause = Schema.Claim__Share.RowCause.Manual
+    );
+    runRecalc();
+    Assert.areEqual(
+      1,
+      [
+        SELECT COUNT()
+        FROM Claim__Share
+        WHERE
+          ParentId = :claim.Id
+          AND RowCause = :Schema.Claim__Share.RowCause.Manual
+      ],
+      'Only its own row cause is managed'
+    );
+  }
+
+  @IsTest
+  static void recalc_scheduleNightly_runsAt3am() {
+    // Tests see the org's scheduled jobs; abort the real one (rolled back with the test).
+    for (CronTrigger existing : [
+      SELECT Id
+      FROM CronTrigger
+      WHERE CronJobDetail.Name = :ClaimShareRecalcBatch.JOB_NAME
+    ]) {
+      System.abortJob(existing.Id);
+    }
+    Id jobId = ClaimShareRecalcBatch.scheduleNightly();
+    Assert.areEqual(
+      '0 0 3 * * ?',
+      [SELECT CronExpression FROM CronTrigger WHERE Id = :jobId].CronExpression,
+      'Daily at 3:00'
+    );
+  }
 }

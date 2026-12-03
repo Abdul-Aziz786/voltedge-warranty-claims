@@ -10,4 +10,7 @@ if (!existing.contains(ClaimSlaEscalationBatch.JOB_NAME)) {
 if (!existing.contains(ProductDefectBatch.JOB_NAME)) {
     ProductDefectBatch.scheduleNightly();
 }
+if (!existing.contains(ClaimShareRecalcBatch.JOB_NAME)) {
+    ClaimShareRecalcBatch.scheduleNightly();
+}
 System.debug('Scheduled jobs: ' + [SELECT CronJobDetail.Name, NextFireTime FROM CronTrigger WHERE CronJobDetail.JobType = '7']);

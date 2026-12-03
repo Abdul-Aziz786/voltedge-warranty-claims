@@ -16,8 +16,9 @@
  * owned by a high-volume portal user can't take the share at all, whoever inserts it, so ClaimTriggerHandler gives
  * portal-raised claims to the Claim_Intake queue.
  *
- * Not covered here: claims assigned before a center had any partner user (no role to share with yet) — they need a
- * recalculation run once the center goes live on the portal (scripts/apex/recalc-claim-shares.apex).
+ * Repair: recalculate() puts every claim's center share back to what it should be. ClaimShareRecalcBatch runs it nightly,
+ * which covers claims assigned before their center had any partner user (no role to share with yet), share requests
+ * that failed to publish, and shares removed by hand.
  */
 public without sharing class ClaimSharingService {
   // without sharing: it must find and replace share rows on claims the running user (often a portal customer or the
@@ -78,6 +79,63 @@ public without sharing class ClaimSharingService {
     }
   }
 
+  /**
+   * Makes each claim's center shares match its current center: adds the missing share, removes shares to any other
+   * group (or all of them when the claim has no center). Claims that are already right are not touched.
+   * Partial success: a claim that can't take a share (e.g. still owned by a high-volume portal user) is logged once
+   * with the rest of the run's failures and doesn't block the others.
+   */
+  public static void recalculate(List<Claim__c> claims) {
+    Set<Id> centers = new Set<Id>();
+    for (Claim__c c : claims) {
+      centers.add(c.Service_Center__c);
+    }
+    centers.remove(null);
+    Map<Id, Id> groupByCenter = partnerGroups(centers);
+
+    Map<Id, Id> expectedGroupByClaim = new Map<Id, Id>(); // value null: no share expected
+    for (Claim__c c : claims) {
+      expectedGroupByClaim.put(c.Id, groupByCenter.get(c.Service_Center__c));
+    }
+    Set<Id> alreadyShared = new Set<Id>();
+    List<Claim__Share> wrong = new List<Claim__Share>();
+    for (Claim__Share s : [
+      SELECT Id, ParentId, UserOrGroupId
+      FROM Claim__Share
+      WHERE ParentId IN :expectedGroupByClaim.keySet() AND RowCause = :ROW_CAUSE
+      WITH SYSTEM_MODE
+    ]) {
+      if (s.UserOrGroupId == expectedGroupByClaim.get(s.ParentId)) {
+        alreadyShared.add(s.ParentId);
+      } else {
+        wrong.add(s);
+      }
+    }
+    List<Claim__Share> missing = new List<Claim__Share>();
+    for (Id claimId : expectedGroupByClaim.keySet()) {
+      Id groupId = expectedGroupByClaim.get(claimId);
+      if (groupId != null && !alreadyShared.contains(claimId)) {
+        missing.add(
+          new Claim__Share(
+            ParentId = claimId,
+            UserOrGroupId = groupId,
+            AccessLevel = 'Edit',
+            RowCause = ROW_CAUSE
+          )
+        );
+      }
+    }
+    delete as system wrong;
+    if (!missing.isEmpty()) {
+      ErrorLogger.log(
+        'ClaimSharingService',
+        'recalculate',
+        Database.insert(missing, false, AccessLevel.SYSTEM_MODE),
+        missing
+      );
+    }
+  }
+
   private static void requestShares(Set<Id> claimIds) {
     Database.SaveResult published = EventBus.publish(
       new Claim_Share_Request__e(
@@ -85,7 +143,7 @@ public without sharing class ClaimSharingService {
       )
     );
     if (!published.isSuccess()) {
-      // Don't fail the customer's save: logged, and recalc-claim-shares.apex repairs it.
+      // Don't fail the customer's save: logged, and the nightly ClaimShareRecalcBatch repairs it.
       ErrorLogger.log(
         'ClaimSharingService',
         'requestShares',

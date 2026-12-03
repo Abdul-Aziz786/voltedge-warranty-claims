@@ -124,6 +124,7 @@ Full log: [docs/decisions.md](docs/decisions.md). Interview-style write-ups of t
 - **One share per claim, to the center's partner role group.** A partner user added later gets access with no code.
   Claims raised by high-volume portal users are owned by a queue and shared through a Platform Event handled by the
   Automated Process user, because share rows can't be inserted in a portal user's transaction.
+  A nightly batch repairs any share that is missing or wrong.
 - **Idempotent ERP integration.**
   - `order_ref` is UNIQUE in Postgres, so a retried callout can never double-order.
   - Stock reservation is one atomic Postgres function.
@@ -138,7 +139,7 @@ Full log: [docs/decisions.md](docs/decisions.md). Interview-style write-ups of t
 
 ## Quality
 
-- **Tests:** 143 Apex tests, 92% org coverage, plus 23 Jest tests for the LWCs.
+- **Tests:** 148 Apex tests, 93% org coverage, plus 23 Jest tests for the LWCs.
   - Every service has positive, negative, bulk (200 records) and `System.runAs` tests.
   - Bulk tests also assert a fixed query count for 200 claims.
 - **Static analysis:** Salesforce Code Analyzer (Recommended rules) reports 0 violations. Rules turned off and findings
