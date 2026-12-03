@@ -95,3 +95,6 @@ unique External Ids for dedupe and idempotency.
   network errors retry up to 10 times, 409 counts as synced.
 - **Doorbell secret** is generated inside Postgres (Vault) and checked by `check_sync_secret()`; it never appears in code,
   logs or chat. The function is deployed with `verify_jwt = false` because it authenticates the caller itself.
+- **Live round trip (2026-12-03)**: `ship_part_order` in Supabase → trigger → Edge Function → OAuth client credentials →
+  Apex REST → `PO-000000` Shipped with tracking in Salesforce within seconds, logged as the "VoltEdge ERP Integration"
+  user; `deliver_shipment` → Delivered the same way. ERP stock decremented (on_hand 1→0, reserved 1→0).

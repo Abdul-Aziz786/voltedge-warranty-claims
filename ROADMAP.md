@@ -52,7 +52,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] Outbound: Named Credential + External Credential → stock check, place order (`ErpClient`, `place_part_order` RPC)
 - [x] Supabase secret key on the `Supabase_ERP` principal; live test passed (confirm, backorder, replay)
 - [x] Inbound: `@RestResource` `/erp/shipment` (forward-only status, idempotent, 400/404/409), API-only integration user
-- [ ] External Client App with OAuth Client Credentials (Setup UI) + Supabase function secrets
+- [x] External Client App with OAuth Client Credentials (Setup UI) + Supabase function secrets; live round trip passed
 - [x] Supabase outbox: `sync-shipments` Edge Function rung by pg_net trigger + pg_cron every 5 min; Vault-held doorbell secret
 - [x] Retry with Queueable (exponential backoff), log to `Integration_Log__c`, idempotent on `order_ref`
 - [ ] `HttpCalloutMock` tests incl. failure + timeout
