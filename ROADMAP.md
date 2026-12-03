@@ -79,10 +79,10 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 
 ## Phase 8 — Reimbursement & approvals (Week 10)
 
-- [ ] Record-triggered flow: auto-approve under threshold
-- [ ] Multi-step approval process (Regional Manager → Finance)
-- [ ] Screen flow: customer accepts paid repair quote
-- [ ] Document "why Flow here, Apex there" in `docs/decisions.md`
+- [x] Record-triggered flow: auto-approve under threshold
+- [x] Multi-step approval process (Regional Manager → Finance)
+- [x] Screen flow: customer accepts paid repair quote
+- [x] Document "why Flow here, Apex there" in `docs/decisions.md`
 
 ## Phase 9 — Defect detection & analytics (Week 10)
 

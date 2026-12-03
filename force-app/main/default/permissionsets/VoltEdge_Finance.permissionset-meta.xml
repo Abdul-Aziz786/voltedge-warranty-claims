@@ -9,6 +9,16 @@
     </applicationVisibilities>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Claim__c.Quote_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Quote_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Claim__c.Asset_Serial__c</field>
         <readable>true</readable>
     </fieldPermissions>

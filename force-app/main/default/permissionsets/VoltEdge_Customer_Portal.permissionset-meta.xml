@@ -2,12 +2,32 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description
   >Portal customers: register their appliances and raise claims on them. Record access comes from sharing sets.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>
+Accept_Paid_Repair_Quote;
+    </flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>VoltEdge Customer Portal</label>
+    <classAccesses>
+        <apexClass>PaidRepairQuoteService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <classAccesses>
         <apexClass>CustomerPortalController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Quote_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Claim__c.Quote_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Claim__c.Asset_Serial__c</field>

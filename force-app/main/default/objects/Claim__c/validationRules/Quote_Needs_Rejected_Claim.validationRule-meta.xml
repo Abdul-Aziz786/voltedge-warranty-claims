@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Needs_Rejected_Claim</fullName>
+    <active>true</active>
+    <description
+  >A paid repair quote is offered only for a claim that was rejected under warranty, and needs an amount.</description>
+    <errorConditionFormula
+  >ISPICKVAL(Quote_Status__c, &apos;Offered&apos;) &amp;&amp; (NOT(ISPICKVAL(Status__c, &apos;Rejected&apos;)) || NOT(Quote_Amount__c &gt; 0))</errorConditionFormula>
+    <errorDisplayField>Quote_Amount__c</errorDisplayField>
+    <errorMessage
+  >Offer a quote only on a rejected claim, with an amount above zero.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <name>Set_Auto_Approved</name>
+        <label>Set Auto-Approved</label>
+        <locationX>50</locationX>
+        <locationY>500</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Auto-Approved</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Submitted</name>
+        <label>Set Submitted</label>
+        <locationX>314</locationX>
+        <locationY>500</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Submitted</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Within_Limit</name>
+        <label>Within limit?</label>
+        <locationX>182</locationX>
+        <locationY>400</locationY>
+        <defaultConnector>
+            <targetReference>Set_Submitted</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Over the limit</defaultConnectorLabel>
+        <rules>
+            <name>Under_Limit</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>TotalAmount</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference
+          >Get_Settings.Reimbursement_Auto_Approve_Limit__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Auto_Approved</targetReference>
+            </connector>
+            <label>Within limit</label>
+        </rules>
+    </decisions>
+    <description
+  >Before save. A reimbursement submitted at or under App_Setting__mdt.Default.Reimbursement_Auto_Approve_Limit__c becomes Auto-Approved; anything over stays Submitted, which sends it to the approval process (Reimbursement_Submit_For_Approval). Also catches a partner setting Auto-Approved by hand on a large amount. No settings record means no auto-approval.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description
+    >Computed here: the Total_Amount__c formula field isn't evaluated yet in a before-save flow on insert.</description>
+        <name>TotalAmount</name>
+        <dataType>Currency</dataType>
+        <expression
+    >BLANKVALUE({!$Record.Labor_Amount__c}, 0) + BLANKVALUE({!$Record.Parts_Amount__c}, 0)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel
+  >Reimbursement Auto-Approve {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Reimbursement: Auto-Approve Under Limit</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Settings</name>
+        <label>Get Settings</label>
+        <locationX>182</locationX>
+        <locationY>300</locationY>
+        <assignNullValuesIfNoRecordsFound
+    >false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Within_Limit</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Default</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>App_Setting__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Settings</targetReference>
+        </connector>
+        <filterFormula
+    >AND(OR(ISNEW(), ISCHANGED({!$Record.Status__c})), OR(ISPICKVAL({!$Record.Status__c}, &apos;Submitted&apos;), ISPICKVAL({!$Record.Status__c}, &apos;Auto-Approved&apos;)))</filterFormula>
+        <object>Reimbursement__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -92,6 +92,8 @@ Custom fields (Service Center only):
 | `Eligibility_Result__c` | Picklist                                       | Auto-Approved, Needs Review, Rejected                                                                   |
 | `Rejection_Reason__c`   | Picklist                                       | Out of Warranty, Excluded Fault, Duplicate, Invalid Serial                                              |
 | `Claim_Type__c`         | Picklist                                       | In Warranty, Paid Repair                                                                                |
+| `Quote_Amount__c`       | Currency                                       | Paid repair price offered on a rejected claim                                                           |
+| `Quote_Status__c`       | Picklist                                       | Offered, Accepted, Declined (customer answers in the portal)                                            |
 | `Priority__c`           | Picklist                                       | High, Medium, Low                                                                                       |
 | `SLA_Due__c`            | Date/Time                                      | From `SLA_Setting__mdt`                                                                                 |
 | `Escalated__c`          | Checkbox                                       | Set by SLA batch                                                                                        |
@@ -200,7 +202,7 @@ Custom fields (Service Center only):
 | Asset                              | Controlled by Parent | Controlled by Parent | Appliances follow the customer's account; sharing sets can't target Asset (Phase 7) |
 | Claim__c                           | Private              | Private              | Shared to assigned center by **Apex managed sharing**                               |
 | Work_Order__c                      | Controlled by Parent | —                    | Follows Claim                                                                       |
-| Reimbursement__c                   | Private              | Private              | Center sees own; Finance via role hierarchy                                         |
+| Reimbursement__c                   | Private              | Private              | Center sees own; Regional Managers (Read) and Finance (Edit) by criteria rule       |
 | Part_Order__c                      | Private              | Private              | Internal + Apex sharing to center                                                   |
 | Part__c, Service_Area__c, Product2 | Public Read Only     | Public Read Only     | Reference data                                                                      |
 | Quality_Alert__c                   | Private              | —                    | Quality team only                                                                   |

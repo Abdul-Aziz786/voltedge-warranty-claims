@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Status_Changes</fullName>
+    <active>true</active>
+    <description
+  >Partners may draft and submit; approving, rejecting and paying belong to the approval process and Finance. Approval field updates skip validation rules, so they still work.</description>
+    <errorConditionFormula
+  >ISPICKVAL($User.UserType, &apos;PowerPartner&apos;) &amp;&amp; (ISNEW() || ISCHANGED(Status__c)) &amp;&amp; (CASE(Status__c, &apos;Draft&apos;, 0, &apos;Submitted&apos;, 0, &apos;Auto-Approved&apos;, 0, 1) = 1 || (NOT(ISNEW()) &amp;&amp; CASE(PRIORVALUE(Status__c), &apos;Draft&apos;, 0, &apos;Rejected&apos;, 0, 1) = 1))</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage
+  >Partners can only save a reimbursement as Draft or submit it, and only while it is Draft or Rejected.</errorMessage>
+</ValidationRule>

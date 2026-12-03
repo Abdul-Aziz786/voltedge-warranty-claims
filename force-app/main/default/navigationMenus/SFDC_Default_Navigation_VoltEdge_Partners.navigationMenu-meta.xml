@@ -18,8 +18,15 @@
         <type>SalesforceObject</type>
     </navigationMenuItem>
     <navigationMenuItem>
-        <label>Files</label>
+        <label>Reimbursements</label>
         <position>2</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>Reimbursement__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Files</label>
+        <position>3</position>
         <publiclyAvailable>false</publiclyAvailable>
         <target>/files</target>
         <type>InternalLink</type>

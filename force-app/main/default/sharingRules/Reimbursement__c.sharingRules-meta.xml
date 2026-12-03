@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Submitted_To_Regional_Managers</fullName>
+        <accessLevel>Read</accessLevel>
+        <description
+    >Partner-owned reimbursements sit under the partner roles, outside the Regional Manager branch: share them so the approvers can see what they approve.</description>
+        <label>Submitted to Regional Managers</label>
+        <sharedTo>
+            <role>VE_Regional_Service_Manager</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Status__c</field>
+            <operation>notEqual</operation>
+            <value>Draft</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Submitted_To_Finance</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description
+    >Finance approves the second step and marks reimbursements Paid, so it needs Edit.</description>
+        <label>Submitted to Finance</label>
+        <sharedTo>
+            <role>VE_Finance_Manager</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Status__c</field>
+            <operation>notEqual</operation>
+            <value>Draft</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

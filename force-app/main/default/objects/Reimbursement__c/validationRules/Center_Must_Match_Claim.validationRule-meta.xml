@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Center_Must_Match_Claim</fullName>
+    <active>true</active>
+    <description
+  >A center bills only for work orders on claims assigned to it.</description>
+    <errorConditionFormula
+  >(ISNEW() || ISCHANGED(Service_Center__c) || ISCHANGED(Work_Order__c)) &amp;&amp; Service_Center__c &lt;&gt; Work_Order__r.Claim__r.Service_Center__c</errorConditionFormula>
+    <errorDisplayField>Service_Center__c</errorDisplayField>
+    <errorMessage
+  >The service center must be the one assigned to the work order's claim.</errorMessage>
+</ValidationRule>

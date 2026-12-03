@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amounts_Locked_After_Submit</fullName>
+    <active>true</active>
+    <description
+  >Amounts change only while Draft or Rejected, so an approved total can't be raised afterwards.</description>
+    <errorConditionFormula
+  >NOT(ISNEW()) &amp;&amp; (ISCHANGED(Labor_Amount__c) || ISCHANGED(Parts_Amount__c)) &amp;&amp; NOT(ISPICKVAL(PRIORVALUE(Status__c), &apos;Draft&apos;) || ISPICKVAL(PRIORVALUE(Status__c), &apos;Rejected&apos;))</errorConditionFormula>
+    <errorDisplayField>Labor_Amount__c</errorDisplayField>
+    <errorMessage
+  >Amounts can only be changed while the reimbursement is Draft or Rejected.</errorMessage>
+</ValidationRule>

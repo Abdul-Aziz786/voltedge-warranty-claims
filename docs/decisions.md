@@ -180,3 +180,58 @@ unique External Ids for dedupe and idempotency.
   its value even when the user can't read the related record, so partners see what they are repairing without being
   given the customer's asset or account. `ClaimSharingServiceTest` checks both halves. The partner site has its own
   navigation menu (Claims, Work Orders, Files) and header text instead of the Partner Central template's sales wording.
+
+## Phase 8 — Reimbursement & approvals
+
+### Why Flow here, Apex there
+
+The rule: **Flow for a single-record decision a non-developer may want to change, or for a screen; Apex where the logic
+spans many records, needs a guarded write in system mode, or must be unit-tested in depth.**
+
+| Piece                                                     | Built with                                                        | Why                                                                                                                                                                                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auto-approve under the limit                              | Before-save flow `Reimbursement_Auto_Approve`                     | One record, one threshold, one field update. Before-save costs no DML. The limit stays in `App_Setting__mdt` so Finance can change it without a deploy.                                                                                |
+| Send the rest to approval                                 | After-save flow `Reimbursement_Submit_For_Approval`               | The "Submit for Approval" action needs a saved record. Partners just set Status to Submitted: there's no portal button to forget.                                                                                                      |
+| Regional Manager → Finance                                | Approval process `Reimbursement_Approval`                         | Approval history, recall, record locking, email and mobile approval come with the platform. Each step goes to a queue made of a role, so a new manager needs no change.                                                                |
+| Who may set which status, locked amounts, center check    | Validation rules                                                  | Declarative, and they apply on every path (UI, API, portal). Approval field updates skip validation rules, which is why only the approval process can set Approved / Rejected.                                                         |
+| Customer answers a paid repair quote                      | Screen flow `Accept_Paid_Repair_Quote` + `PaidRepairQuoteService` | The screen is Flow (no LWC needed for 2 screens). The write is Apex: customers only have Read on their claims, so it runs `without sharing` and checks ownership itself — easier to guard and test in Apex than in a system-mode flow. |
+| Claim routing, eligibility, SLA, sharing (earlier phases) | Apex                                                              | Bulk logic across many records, capacity counting, callouts and sharing rows: needs tests with 200 records and precise control.                                                                                                        |
+
+### Reimbursement lifecycle
+
+- **Draft → Submitted**. The before-save flow makes it **Auto-Approved** when labor + parts ≤ the limit (5,000), else
+  leaves it Submitted. The flow computes the total itself, because `Total_Amount__c` isn't evaluated yet before save on
+  insert. A partner typing Auto-Approved on a large amount goes through the same check → approval.
+- **Submitted → Pending Approval** (initial submission action) → Regional Service Managers queue → Finance Approvers queue
+  → **Approved** (locked). Reject at either step → **Rejected**, unlocked so the partner can fix and resubmit. Recall →
+  Draft. **Paid** is set by Finance.
+- **Validation rules**: `Partner_Status_Changes` (partners can only save as Draft / Submitted, and only from Draft or
+  Rejected), `Amounts_Locked_After_Submit`, `Work_Order_Must_Be_Completed`, `Center_Must_Match_Claim`.
+- **Sharing**: partner-owned reimbursements sit under the partner roles, outside the Regional Manager and Finance branches.
+  The data model's "Finance via role hierarchy" wasn't true, so two criteria-based sharing rules share every non-Draft
+  reimbursement (Regional Managers Read, Finance Edit).
+- **Partners** get create/edit on reimbursements (`VoltEdge_Technician`), a Reimbursements menu item and a related list on
+  the work order.
+
+### Paid repair quotes
+
+- New claim fields `Quote_Amount__c`, `Quote_Status__c` (Offered / Accepted / Declined). An agent quotes a rejected claim;
+  validation rule `Quote_Needs_Rejected_Claim`.
+- The flow sits on the customer portal home and shows the oldest open quote (user context, so the sharing set limits it
+  to the customer's own claims). Accept → `Claim_Type__c` Paid Repair, Status Approved → the claim trigger routes it and
+  opens a work order like any approved claim. Decline → stays Rejected. "Not yours" and "already answered" give the same
+  message, so other customers' claims aren't revealed.
+- Flow gotcha: comparing the radio field as text (`{!Answer} = 'Accept'`) recorded Declined even with Accept selected;
+  the decision now uses **Was Selected** on the choice. Found in the live check, not by Apex tests (screen flows can't
+  run in Apex tests).
+
+### Tests and live check (2026-12-03)
+
+- `ReimbursementApprovalTest` (9, runs as a partner user, answers both approval steps), `PaidRepairQuoteServiceTest` (8).
+  Full suite 116 tests, 94% coverage.
+- Live: a Chennai work order billed at 2,000 → Auto-Approved; at 7,500 → Pending Approval with the Regional Service
+  Managers queue. The quote screen showed on Anita Desai's portal home for CLM-000010 (3,500).
+- **Open bug found (Phase 7 code)**: when a _portal customer's_ save assigns a claim to a center that has partner users
+  (accepting a quote, or raising an in-warranty claim), `ClaimSharingService` fails inserting the `Claim__Share`
+  (INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY), even as `insert as system`. Earlier tests missed it: customer-run tests
+  used centers without partner users. Not fixed yet — the fix belongs in the owner-written sharing service.

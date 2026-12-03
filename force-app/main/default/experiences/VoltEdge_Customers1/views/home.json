@@ -37,6 +37,17 @@
     {
       "components": [
         {
+          "componentAttributes": {
+            "flowName": "Accept_Paid_Repair_Quote",
+            "flowLayout": "oneColumn"
+          },
+          "componentName": "forceCommunity:flowCommunity",
+          "id": "4cb1a305-315a-4a22-9d0e-fb053db1b72d",
+          "renderPriority": "NEUTRAL",
+          "renditionMap": {},
+          "type": "component"
+        },
+        {
           "componentAttributes": {},
           "componentName": "c:raiseClaim",
           "id": "5dfa457a-a32d-4672-84b7-1aa37ba7bc2f",

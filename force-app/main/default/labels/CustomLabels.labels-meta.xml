@@ -201,4 +201,12 @@
         <shortDescription>CP_Error</shortDescription>
         <value>Something went wrong</value>
     </labels>
+    <labels>
+        <fullName>CP_Quote_Unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CP Quote Unavailable</shortDescription>
+        <value
+    >This quote is no longer open. Refresh the page to see your current quotes.</value>
+    </labels>
 </CustomLabels>
