@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>All_Alerts_To_Quality</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description
+    >The batch owns alerts as whoever scheduled it; the quality team works them.</description>
+        <label>All alerts to Quality</label>
+        <sharedTo>
+            <roleAndSubordinates>VE_Quality_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers />
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

@@ -249,3 +249,45 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
 - **Prettier gotcha**: `@prettier/plugin-xml` formatted the text of a permission set's `<flow>` tag as embedded code
   (Flow, the JavaScript type checker) and turned `Accept_Paid_Repair_Quote` into `Accept_Paid_Repair_Quote;` on commit,
   which broke the next deploy. `.prettierrc` now sets `embeddedLanguageFormatting: off` for XML.
+
+## Phase 9 — Defect detection & analytics
+
+### Reports and dashboard
+
+- **Custom report types** (`VE_Claims`, `VE_Reimbursements`, `VE_Quality_Alerts`) rather than the automatic ones: the
+  field list is chosen, and reports reference fields as `Claim__c$Field__c`, which stays stable.
+- **Reports** (folder _VoltEdge Operations_):
+  - _SLA Compliance by Month_: claims whose deadline has passed, grouped by deadline month;
+    compliance = `1 - SLA_Breached__c:SUM / RowCount`. `SLA_Breached__c` is a number formula (1 when the SLA batch
+    escalated the claim) because a checkbox can't be summed.
+  - _Center Performance_: claims, breaches and breach rate per assigned center.
+  - _Top Failing Models_: claims per product, without duplicates and invalid serials.
+  - _Cost per Claim by Month_: average approved reimbursement. One reimbursement per work order and one work order per
+    claim, so that average is the cost per claim; a real system would roll costs up to the claim.
+  - _Open Quality Alerts_: what the defect batch raised and nobody closed yet.
+- **Dashboard** _VoltEdge Operations_ is dynamic (`LoggedInUser`): each viewer sees what their sharing allows, and no
+  org-specific running username has to live in source. Five components: SLA compliance line, breach rate by center,
+  top failing models, cost per claim, open alerts table.
+- Metadata gotchas, each found by a failed deploy: summary groupings can't sort by record count in metadata (charts sort
+  by value instead); chart components need `sortBy` and `chartAxisRange`; a chart on a custom summary formula needs
+  `autoselectColumnsFromReport=false` plus `groupingColumn`; tables need indicator colours and reject `showValues`;
+  hand-written `dashboardTableColumn` entries broke the table, so center performance is a bar chart of breach rate.
+- Live check (2026-12-03): every report returns data through the Analytics API, and the dashboard renders. SLA
+  compliance is empty until some claim's deadline passes (demo claims are all from today).
+
+### Defect batch (owner-written)
+
+- Contract `ProductDefectBatchTest` and a compiling skeleton `ProductDefectBatch` with the design as TODO steps:
+  - scope Asset (with a Product2 and a manufacturing batch), with a subquery for real failure claims;
+  - `Database.Stateful` counts per product + batch;
+  - `finish()` updates or opens alerts and publishes `Quality_Alert_Raised__e` for new ones.
+- What counts as a failure: a unit with at least one claim not rejected as Duplicate, Invalid Serial or Excluded Fault.
+  Out of Warranty still counts, because the unit did fail. A unit counts once however many claims it has.
+- `Defect_Min_Units__c` (20) keeps tiny batches out: 1 failure in 1 unit is not a 100% failure rate. Threshold:
+  `Defect_Rate_Threshold__c` (5%).
+- An Open or Investigating alert for the same product + batch is refreshed, not duplicated, and no new event is sent.
+  After a Closed alert, a new alert means the problem came back.
+- The tests run the batch both ways: `executeBatch` with scope 2000 (tests only run one `execute()`), and chunk by chunk
+  through `start().iterator()` to prove state carries across chunks and to read `publishedAlerts`.
+- Alert visibility: owner sharing rule to the Quality Manager role. No permission set grants the quality team object
+  access yet.

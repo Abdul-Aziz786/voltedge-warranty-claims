@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Quality_Alert__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Alerts raised by the nightly defect batch.</description>
+    <label>VoltEdge Quality Alerts</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Product__c</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Manufacturing_Batch__c</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Failure_Rate__c</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Claim_Count__c</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Quality_Alert__c</table>
+        </columns>
+        <masterLabel>VoltEdge Quality Alerts</masterLabel>
+    </sections>
+</ReportType>

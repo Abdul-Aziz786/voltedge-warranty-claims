@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Breached__c</fullName>
+    <label>SLA Breached</label>
+    <description
+  >1 when the SLA batch escalated the claim, else 0. A number so reports can sum it: SLA compliance = 1 - breaches / claims.</description>
+    <formula>IF(Escalated__c, 1, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Number</type>
+    <precision>18</precision>
+    <scale>0</scale>
+</CustomField>

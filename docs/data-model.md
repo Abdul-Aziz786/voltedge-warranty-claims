@@ -94,6 +94,7 @@ Custom fields (Service Center only):
 | `Claim_Type__c`         | Picklist                                       | In Warranty, Paid Repair                                                                                |
 | `Quote_Amount__c`       | Currency                                       | Paid repair price offered on a rejected claim                                                           |
 | `Quote_Status__c`       | Picklist                                       | Offered, Accepted, Declined (customer answers in the portal)                                            |
+| `SLA_Breached__c`       | Formula (Number)                               | 1 when escalated, so reports can sum breaches                                                           |
 | `Priority__c`           | Picklist                                       | High, Medium, Low                                                                                       |
 | `SLA_Due__c`            | Date/Time                                      | From `SLA_Setting__mdt`                                                                                 |
 | `Escalated__c`          | Checkbox                                       | Set by SLA batch                                                                                        |
@@ -166,7 +167,9 @@ Custom fields (Service Center only):
 | `Product__c`             | Lookup(Product2) |                             |
 | `Manufacturing_Batch__c` | Text             |                             |
 | `Failure_Rate__c`        | Percent          |                             |
-| `Claim_Count__c`         | Number           |                             |
+| `Claim_Count__c`         | Number           | Units with a real failure   |
+| `Unit_Count__c`          | Number           | Registered units in batch   |
+| `Last_Evaluated__c`      | Date             | Last nightly recalculation  |
 | `Status__c`              | Picklist         | Open, Investigating, Closed |
 
 ### Error_Log__c / Integration_Log__c
@@ -178,18 +181,18 @@ Custom fields (Service Center only):
 
 ## Custom Metadata
 
-| Type                 | Fields                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `Warranty_Rule__mdt` | Product_Family__c, Warranty_Months__c, Duplicate_Window_Days__c, Excluded_Faults__c (text, `;`-separated) |
-| `SLA_Setting__mdt`   | Priority__c, Resolution_Hours__c, Escalation_Email__c                                                     |
-| `App_Setting__mdt`   | Reimbursement_Auto_Approve_Limit__c, Defect_Rate_Threshold__c, Max_Callout_Retries__c                     |
+| Type                 | Fields                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Warranty_Rule__mdt` | Product_Family__c, Warranty_Months__c, Duplicate_Window_Days__c, Excluded_Faults__c (text, `;`-separated)  |
+| `SLA_Setting__mdt`   | Priority__c, Resolution_Hours__c, Escalation_Email__c                                                      |
+| `App_Setting__mdt`   | Reimbursement_Auto_Approve_Limit__c, Defect_Rate_Threshold__c, Defect_Min_Units__c, Max_Callout_Retries__c |
 
 ## Platform Events
 
-| Event                  | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `Work_Order_Update__e` | Live refresh of dispatch console           |
-| `Quality_Alert__e`     | Notify quality team / external subscribers |
+| Event                     | Purpose                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Work_Order_Update__e`    | Live refresh of dispatch console                                                                              |
+| `Quality_Alert_Raised__e` | New Quality Alert: notify quality team / external subscribers (an event can't share the `Quality_Alert` name) |
 
 ---
 
@@ -205,7 +208,7 @@ Custom fields (Service Center only):
 | Reimbursement__c                   | Private              | Private              | Center sees own; Regional Managers (Read) and Finance (Edit) by criteria rule       |
 | Part_Order__c                      | Private              | Private              | Internal + Apex sharing to center                                                   |
 | Part__c, Service_Area__c, Product2 | Public Read Only     | Public Read Only     | Reference data                                                                      |
-| Quality_Alert__c                   | Private              | —                    | Quality team only                                                                   |
+| Quality_Alert__c                   | Private              | —                    | Quality team (owner rule to the Quality Manager role)                               |
 
 ---
 

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Claim__c$Name</field>
+    </columns>
+    <columns>
+        <field>Claim__c$Fault_Category__c</field>
+    </columns>
+    <columns>
+        <field>Claim__c$Status__c</field>
+    </columns>
+    <description
+  >Claims per product model, most first. Duplicates and invalid serials are not failures.</description>
+    <filter>
+        <criteriaItems>
+            <column>Claim__c$Rejection_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Duplicate,Invalid Serial</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <field>Claim__c$Product_Name__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Top Failing Models</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>VE_Claims__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Claim__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
