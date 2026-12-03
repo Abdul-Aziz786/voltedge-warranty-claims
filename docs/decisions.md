@@ -57,3 +57,12 @@ unique External Ids for dedupe and idempotency.
   tested with `chunkSize = 1`. Max chain depth 50, then it logs and stops.
 - **Escalation batch** flags `Escalated__c` with partial-success DML, then sends a custom notification. A failed
   notification is logged and never undoes the flag. `SLA_Setting__mdt.Escalation_Email__c` is not used yet.
+
+## Phase 5 — ERP (Supabase)
+- **RLS on, zero policies**: the public anon key can read nothing. Only the server-side secret key (held in a Salesforce
+  External Credential) bypasses RLS. Supabase's linter reports "RLS enabled, no policy" as INFO — intended.
+- **`order_ref` is UNIQUE** in `part_orders`: the database itself rejects a second order for the same Salesforce
+  `Order_Ref__c`, so a retried callout can never double-order, even if application code has a bug.
+- **Stock = on_hand + reserved** with `reserved <= on_hand` as a CHECK constraint, so stock can't be over-allocated.
+- **Seed has deliberate gaps** (P-AC-COMP = 0 in DEL, P-WM-MOTOR = 1 in CHN) to exercise backorders.
+- Schema lives in `supabase/migrations` (applied via the Supabase connector); `supabase/seed.sql` is re-run safe.

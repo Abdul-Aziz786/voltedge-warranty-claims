@@ -12,7 +12,7 @@ Each phase ends with: code merged via PR, tests passing in CI, and one "intervie
 - [x] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
 - [ ] Create GitHub repo, push `main`, protect branch (PR required)
 - [x] Create scratch org: `sf org create scratch -f config/project-scratch-def.json -a voltedge -d -y 30`
-- [ ] Supabase project created (ERP mock) — tables come in Phase 5
+- [x] Supabase project "VoltEdge ERP" (ref `fmgugqojazihfeqmfbvy`, ap-south-1) — tables come in Phase 5
 - [ ] Write user stories + ERD in `docs/` (draw.io or Lucid)
 
 ## Phase 1 — Data model & security (Week 2)
@@ -48,7 +48,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] `scripts/apex/schedule-jobs.apex` (re-run safe)
 
 ## Phase 5 — ERP integration with Supabase (Week 5–6)
-- [ ] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref`
+- [x] Supabase tables: `parts`, `stock`, `part_orders`, `shipments`; RLS on; unique `order_ref` (`supabase/migrations`, `supabase/seed.sql`)
 - [ ] Outbound: Named Credential + External Credential → stock check, place order
 - [ ] Inbound: `@RestResource` `/erp/shipment`, Connected App with OAuth Client Credentials
 - [ ] Supabase Edge Function / DB webhook calls Salesforce on shipment update
