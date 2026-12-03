@@ -44,8 +44,18 @@ jobs:
       - name: Create scratch org
         run: sf org create scratch -f config/project-scratch-def.json -a ci -d -y 1 -w 15
 
+      # The org-wide defaults in objectSettings start a sharing recalculation when the org is created; a deploy during it
+      # fails with "sharing calculation ... already in progress". Wait for it, fail at once on anything else.
       - name: Deploy source
-        run: sf project deploy start -o ci -w 30
+        run: |
+          for attempt in $(seq 1 10); do
+            if sf project deploy start -o ci -w 30 > deploy.log 2>&1; then cat deploy.log; exit 0; fi
+            cat deploy.log
+            grep -q "sharing calculation" deploy.log || exit 1
+            echo "Sharing recalculation still running; retrying in 60s ($attempt/10)"
+            sleep 60
+          done
+          exit 1
 
       - name: Assign permission sets
         run: sf org assign permset -n VoltEdge_Admin -o ci

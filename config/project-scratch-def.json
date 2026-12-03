@@ -20,5 +20,22 @@
       "enableAccountRoleOptimization": false,
       "enableSecureGuestAccess": true
     }
+  },
+  "objectSettings": {
+    "account": {
+      "sharingModel": "private"
+    },
+    "contact": {
+      "sharingModel": "controlledByParent"
+    },
+    "case": {
+      "sharingModel": "private"
+    },
+    "opportunity": {
+      "sharingModel": "private"
+    },
+    "asset": {
+      "sharingModel": "controlledByParent"
+    }
   }
 }
