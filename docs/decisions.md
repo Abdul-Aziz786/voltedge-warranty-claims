@@ -84,3 +84,14 @@ unique External Ids for dedupe and idempotency.
 - Gotcha: External Credential custom headers that use `{!$Credential...}` need **Allow Formulas in HTTP Header** on the
   Named Credential; without it the literal formula is sent and Supabase answers 401 "Invalid API key".
 - Gotcha: a 200 with `[]` meant the publishable key was saved — RLS hid every row. Only the `sb_secret_` key bypasses RLS.
+- **Inbound endpoint `/erp/shipment`**: status only moves forward (Confirmed → Shipped → Delivered). Repeats return
+  200 "already applied", out-of-order events return 409, unknown refs 404, bad payloads 400. Every call is logged.
+- **Dedicated integration user** (Salesforce Integration license, "Minimum Access - API Only Integrations" profile,
+  `VoltEdge_ERP_Integration` permission set): it can only read Part Orders and write shipment fields.
+  View All instead of Modify All (Modify All would also grant Delete); the single update runs in a tiny
+  `without sharing` inner class — `update as system` alone still applies sharing in a `with sharing` class (found by test).
+- **Outbox pattern in Supabase**: each shipment row carries `sf_synced_at / sf_attempts / sf_last_error`. A trigger rings
+  the Edge Function on change; pg_cron rings every 5 minutes, so failures self-heal. 400/404 give up at once, 5xx and
+  network errors retry up to 10 times, 409 counts as synced.
+- **Doorbell secret** is generated inside Postgres (Vault) and checked by `check_sync_secret()`; it never appears in code,
+  logs or chat. The function is deployed with `verify_jwt = false` because it authenticates the caller itself.

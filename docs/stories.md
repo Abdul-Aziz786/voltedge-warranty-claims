@@ -25,3 +25,12 @@ received the order.
 `place_part_order` function returns the existing order on a repeat. Salesforce retries only retryable failures
 (timeouts, 429, 5xx) with exponential backoff via delayed Queueables, logs each attempt, and fails fast on 4xx.
 **Result:** At-least-once delivery with exactly-once effect; every attempt is auditable in Integration Logs.
+
+## Story: webhooks that arrive twice, late, or not at all
+**Situation:** The ERP must tell Salesforce when a part ships and is delivered.
+**Problem:** A plain webhook is fire-and-forget: if Salesforce is down the update is lost, and retries or races can
+deliver "Shipped" after "Delivered".
+**Action:** Supabase side: outbox columns on each shipment, an Edge Function rung by a trigger and by pg_cron every
+5 minutes, retries only for retryable errors. Salesforce side: an Apex REST endpoint where status only moves forward,
+repeats are no-ops (200) and stale events get 409, running as an API-only integration user with least privilege.
+**Result:** Every shipment eventually lands exactly once, in order, with an audit log on both sides.

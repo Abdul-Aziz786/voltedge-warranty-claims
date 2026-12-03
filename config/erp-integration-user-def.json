@@ -1,0 +1,11 @@
+{
+  "LastName": "ERP Integration",
+  "FirstName": "VoltEdge",
+  "Alias": "erpint",
+  "Email": "erp-integration@voltedge.example",
+  "profileName": "Minimum Access - API Only Integrations",
+  "TimeZoneSidKey": "Asia/Kolkata",
+  "LocaleSidKey": "en_IN",
+  "LanguageLocaleKey": "en_US",
+  "EmailEncodingKey": "UTF-8"
+}
