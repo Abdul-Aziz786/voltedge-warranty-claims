@@ -95,7 +95,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 
 ## Phase 11 — Hardening & portfolio (Week 11–12)
 
-- [ ] Bulk/LDV test pass, Code Analyzer clean, coverage > 85% with real assertions
-- [ ] README: problem → solution → architecture diagram → ERD → decisions → setup steps
+- [x] Bulk/LDV test pass, Code Analyzer clean, coverage > 85% with real assertions
+- [x] README: problem → solution → architecture diagram → ERD → decisions → setup steps
 - [ ] 5–7 min demo video, read-only demo user in a Developer Edition org
 - [ ] LinkedIn/blog post

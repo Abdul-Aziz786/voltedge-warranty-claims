@@ -1,4 +1,7 @@
 @IsTest
+@SuppressWarnings(
+  'PMD.AvoidNonRestrictiveQueries'
+) // reads the test's own data; test isolation keeps it small
 private class DispatchConsoleControllerTest {
   @TestSetup
   static void setup() {

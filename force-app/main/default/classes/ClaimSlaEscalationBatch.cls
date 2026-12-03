@@ -12,6 +12,10 @@ public inherited sharing class ClaimSlaEscalationBatch implements Database.Batch
     'Rejected'
   };
 
+  /** Digests sent by this transaction; the tests read them. */
+  @TestVisible
+  private static List<Messaging.SingleEmailMessage> sentDigests = new List<Messaging.SingleEmailMessage>();
+
   public static Id scheduleHourly() {
     return System.schedule(
       JOB_NAME,
@@ -66,6 +70,7 @@ public inherited sharing class ClaimSlaEscalationBatch implements Database.Batch
     emailEscalationInboxes(escalated);
   }
 
+  @SuppressWarnings('PMD.EmptyStatementBlock')
   public void finish(Database.BatchableContext ctx) {
     // Nothing to do; failures are already in Error_Log__c.
   }
@@ -111,10 +116,6 @@ public inherited sharing class ClaimSlaEscalationBatch implements Database.Batch
       }
     }
   }
-
-  /** Digests sent by this transaction; the tests read them. */
-  @TestVisible
-  private static List<Messaging.SingleEmailMessage> sentDigests = new List<Messaging.SingleEmailMessage>();
 
   private static void emailEscalationInboxes(List<Claim__c> claims) {
     Map<String, String> inboxByPriority = new Map<String, String>();

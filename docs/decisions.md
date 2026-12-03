@@ -340,3 +340,43 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
   merge values (customer, product, serial, center, SLA due) in one `sendEmail` call, and logged nothing. It was rolled
   back, so no email went out.
 - Full suite: 139/139.
+
+## Phase 11 — Hardening
+
+### Code Analyzer clean
+
+- `sf code-analyzer run --workspace force-app --rule-selector Recommended` reports 0 violations, and CI now fails on
+  any finding (`--severity-threshold 5`, was 2). There were no High or Critical findings to begin with; of 347, most
+  were style rules.
+- Turned off in `code-analyzer.yml`, each with its reason: `MethodNamingConventions` (only test methods are named
+  `unit_scenario_expectation`), `ApexDoc` (class headers + why-comments house style), `ApexUnitTestClassShouldHaveRunAs`
+  (runAs where permissions are the subject).
+- 30 findings accepted as **bulk suppressions capped per file**, so a new one still fails CI:
+  - complexity in guard-clause methods and in the owner's core logic (reviewed, not rewritten);
+  - natural parameter lists (logger, ERP, test factories);
+  - duplicated portal setup in two test pairs;
+  - the trigger framework's empty virtual hooks (kept out of the owner's file).
+- Suppression paths are relative to the workspace (`force-app`), not the project root. Code Analyzer doesn't run the
+  project's `eslint.config.js` (its bundled ESLint can't load the Jest plugin), so the Jest wire-adapter rule is
+  suppressed for the two test files.
+- Inline `@SuppressWarnings('PMD.…')` with a reason where the code is intentionally that way: snake_case ERP DTO fields
+  (they mirror the JSON), `ErrorLogger`'s debug fallback, tests asserting through a helper, test helpers reading all of
+  the test's own data.
+
+### Fixes found on the way
+
+- **`ErrorLogger` never throws on the Publish Immediately limit (150).** Past it, the event goes to the debug log. The
+  Phase 10 failure was one caller; `ClaimSlaEscalationBatch.notify` had the same per-claim pattern (a mass notification
+  failure in a 200-claim chunk would have crashed the chunk). Fixed once in the shared code, which also protects the
+  owner's batches. Test: 160 log calls, no exception, 150 logs saved.
+- **`AsyncFailureFinalizer`** attached by both queueables (part order submit, center reassignment). An uncaught exception
+  (e.g. a limit) used to leave orders Pending with nothing in `Error_Log__c`; now it is logged with the job id.
+- Missing test for the reassignment chain's safety stop at 50 runs (`reassign_chainAtMaxDepth_stopsAndLogs`).
+
+### Bulk/LDV and coverage
+
+- Every trigger path has a 200-record test, and the claim insert path asserts a fixed query count (11) for 200 claims.
+  All queries on Claim, Asset and Work Order filter on Ids, lookups or indexed External Ids.
+- 143 Apex tests, 92% org coverage; lowest own class is `ClaimReassignmentQueueable`. 23 Jest tests.
+- Still open: a scheduled share recalculation for claims assigned before a center had partner users (a batch; owner's
+  to write). The backfill script `scripts/apex/recalc-claim-shares.apex` covers it manually.

@@ -1,4 +1,7 @@
 @IsTest
+@SuppressWarnings(
+  'PMD.ApexUnitTestClassShouldHaveAsserts'
+) // several tests assert through assertDecision()
 private class ClaimEligibilityServiceTest {
   // Dates are derived from the deployed rule so tests don't break when the business changes terms.
   private static final Warranty_Rule__mdt AC_RULE = WarrantyRules.byFamily()

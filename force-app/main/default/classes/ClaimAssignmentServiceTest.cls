@@ -264,6 +264,36 @@ private class ClaimAssignmentServiceTest {
   }
 
   @IsTest
+  static void reassign_chainAtMaxDepth_stopsAndLogs() {
+    insertClaims(2, SHARED_PIN, Date.today()); // Big, Small
+    TriggerHandler.bypass('AccountTriggerHandler');
+    update new List<Account>{
+      new Account(Id = centerId('Big'), Active_Partner__c = false),
+      new Account(Id = centerId('Small'), Active_Partner__c = false)
+    };
+    ClaimReassignmentQueueable.chunkSize = 1;
+    Test.startTest();
+    System.enqueueJob(
+      new ClaimReassignmentQueueable(
+        new Set<Id>{ centerId('Big'), centerId('Small') },
+        50
+      )
+    );
+    Test.stopTest();
+    Test.getEventBus().deliver();
+    List<Error_Log__c> logs = [
+      SELECT Message__c
+      FROM Error_Log__c
+      WHERE Class__c = 'ClaimReassignmentQueueable'
+    ];
+    Assert.areEqual(1, logs.size(), 'A runaway chain is stopped and reported');
+    Assert.isTrue(
+      logs[0].Message__c.contains('Stopped after 50 chained runs'),
+      logs[0].Message__c
+    );
+  }
+
+  @IsTest
   static void assign_bulk200_allAssignedWithFixedQueries() {
     Account bulkCenter = TestDataFactory.serviceCenter('West');
     bulkCenter.Max_Open_Work_Orders__c = 500;

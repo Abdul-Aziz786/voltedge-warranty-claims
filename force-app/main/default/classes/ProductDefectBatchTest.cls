@@ -9,6 +9,9 @@
  * finish().
  */
 @IsTest
+@SuppressWarnings(
+  'PMD.AvoidNonRestrictiveQueries'
+) // reads the test's own data; test isolation keeps it small
 private class ProductDefectBatchTest {
   private static final App_Setting__mdt SETTINGS = App_Setting__mdt.getInstance(
     'Default'

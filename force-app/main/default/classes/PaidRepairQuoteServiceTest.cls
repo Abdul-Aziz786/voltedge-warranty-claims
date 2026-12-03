@@ -2,6 +2,9 @@
  * Paid repair quotes: Asha and Ravi each have an out-of-warranty claim (rejected by eligibility) that an agent quoted.
  */
 @IsTest
+@SuppressWarnings(
+  'PMD.AvoidNonRestrictiveQueries'
+) // reads the test's own data; test isolation keeps it small
 private class PaidRepairQuoteServiceTest {
   @TestSetup
   static void setup() {

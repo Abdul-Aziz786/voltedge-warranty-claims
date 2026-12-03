@@ -25,9 +25,9 @@ jobs:
           npm install --global @salesforce/cli
           sf plugins install code-analyzer
 
-      # Fails the build on High (2) or Critical (1) findings only.
+      # Fails the build on any finding; accepted ones are listed with reasons in code-analyzer.yml.
       - name: Code Analyzer
-        run: sf code-analyzer run --workspace force-app --rule-selector Recommended --severity-threshold 2 --view table
+        run: sf code-analyzer run --workspace force-app --rule-selector Recommended --severity-threshold 5 --view table
 
       - name: Authenticate Dev Hub
         env:

@@ -3,6 +3,9 @@
  * North serves 600001, South serves 600017. Claims route by postal code through the normal claim trigger.
  */
 @IsTest
+@SuppressWarnings(
+  'PMD.AvoidNonRestrictiveQueries'
+) // reads the test's own data; test isolation keeps it small
 private class ClaimSharingServiceTest {
   private static final List<String> PARTNER_PERMS = new List<String>{
     'VoltEdge_Technician'

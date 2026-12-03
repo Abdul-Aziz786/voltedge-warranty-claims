@@ -1,0 +1,82 @@
+# Salesforce Code Analyzer v5. Run: sf code-analyzer run --workspace force-app --rule-selector Recommended
+# Goal: zero violations. Every rule turned off or finding accepted below says why; anything new still shows up.
+
+rules:
+  pmd:
+    MethodNamingConventions:
+      # Only test methods are flagged: they are named unit_scenario_expectation (apex-test-standards).
+      # Production methods are camelCase and had no findings.
+      disabled: true
+    ApexDoc:
+      # House style: a header comment per class plus one-line "why" comments, not Javadoc on every method.
+      disabled: true
+    ApexUnitTestClassShouldHaveRunAs:
+      # runAs is used where permissions are the subject (apex-test-standards), not wrapped around every test.
+      disabled: true
+
+# Reviewed and accepted findings, capped per file. Paths are relative to the workspace (force-app).
+suppressions:
+  # Owner's trigger framework: the event hooks are empty on purpose; handlers override only what they need.
+  "main/default/classes/TriggerHandler.cls":
+    - rule_selector: "pmd:EmptyStatementBlock"
+      max_suppressed_violations: 7
+  # Complexity from flat guard clauses with one user-facing message each; splitting them would hide the rules.
+  "main/default/classes/DispatchConsoleController.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 1
+  # Owner-written core logic (eligibility engine, warranty dates, work order sync, defect batch): reviewed, kept as is.
+  "main/default/classes/ClaimEligibilityService.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 1
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 1
+  "main/default/classes/AssetWarrantyService.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 1
+    - rule_selector: "pmd:CognitiveComplexity"
+      max_suppressed_violations: 1
+  "main/default/classes/WorkOrderService.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 1
+    - rule_selector: "pmd:CognitiveComplexity"
+      max_suppressed_violations: 1
+  "main/default/classes/ProductDefectBatch.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 1
+    - rule_selector: "pmd:NcssCount"
+      max_suppressed_violations: 1
+  # One branch per email template; at the threshold (10).
+  "main/default/classes/ClaimNotificationService.cls":
+    - rule_selector: "pmd:CyclomaticComplexity"
+      max_suppressed_violations: 2
+  # Parameter lists that are the natural shape of the call (logger context, ERP order fields, test factories).
+  "main/default/classes/ErrorLogger.cls":
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 3
+  "main/default/classes/ErpClient.cls":
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 1
+  "main/default/classes/TestDataFactory.cls":
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 1
+  "main/default/classes/ClaimEligibilityServiceTest.cls":
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 1
+  "main/default/classes/ProductDefectBatchTest.cls":
+    - rule_selector: "pmd:ExcessiveParameterList"
+      max_suppressed_violations: 2
+  # Similar portal-user setup in tests; each test class keeps its own readable setup.
+  "main/default/classes/ClaimSharingServiceTest.cls":
+    - rule_selector: "cpd:DetectCopyPasteForApex"
+      max_suppressed_violations: 1
+  "main/default/classes/CustomerPortalControllerTest.cls":
+    - rule_selector: "cpd:DetectCopyPasteForApex"
+      max_suppressed_violations: 1
+  # Jest tests import wire adapters to emit mock data; eslint.config.js turns this rule off for tests, but Code
+  # Analyzer's bundled ESLint can't load that config's Jest plugin.
+  "main/default/lwc/raiseClaim/__tests__/raiseClaim.test.js":
+    - rule_selector: "eslint:@lwc/lwc/no-unexpected-wire-adapter-usages"
+      max_suppressed_violations: 1
+  "main/default/lwc/registerAppliance/__tests__/registerAppliance.test.js":
+    - rule_selector: "eslint:@lwc/lwc/no-unexpected-wire-adapter-usages"
+      max_suppressed_violations: 1

@@ -7,14 +7,14 @@
  * success. Nothing here may fail the claim save: failures are logged with ErrorLogger.
  */
 public inherited sharing class ClaimNotificationService {
-  public class NotificationException extends Exception {
-  }
-
   /** What was sent in this transaction; the tests read them. */
   @TestVisible
   private static List<Messaging.SingleEmailMessage> sentEmails = new List<Messaging.SingleEmailMessage>();
   @TestVisible
   private static Map<Id, Set<String>> notifiedByClaim = new Map<Id, Set<String>>();
+
+  public class NotificationException extends Exception {
+  }
 
   public static void notify(
     List<Claim__c> claims,
