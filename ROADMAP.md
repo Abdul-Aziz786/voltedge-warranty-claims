@@ -55,7 +55,7 @@ Custom: `Claim__c`, `Work_Order__c`, `Part__c`, `Work_Order_Part__c` (junction),
 - [x] External Client App with OAuth Client Credentials (Setup UI) + Supabase function secrets; live round trip passed
 - [x] Supabase outbox: `sync-shipments` Edge Function rung by pg_net trigger + pg_cron every 5 min; Vault-held doorbell secret
 - [x] Retry with Queueable (exponential backoff), log to `Integration_Log__c`, idempotent on `order_ref`
-- [ ] `HttpCalloutMock` tests incl. failure + timeout
+- [x] `HttpCalloutMock` tests incl. failure + timeout (`ErpCalloutMock`, `PartOrderSubmitQueueableTest`)
 
 ## Phase 6 — Dispatch console LWC (Week 7–8)
 - [ ] Unassigned work orders, technician workload, parts status panels
