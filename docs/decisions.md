@@ -422,3 +422,26 @@ spans many records, needs a guarded write in system mode, or must be unit-tested
   - the CI deploy retries while that recalculation is still running ("sharing calculation ... already in progress"),
     and fails at once on any other error.
 - First green run: fresh org, deploy, 148/148 tests, 93% coverage.
+
+### Demo org: Developer Edition (2026-12-07)
+
+A permanent Developer Edition org (`voltedge-demo`) so the project can be shown after scratch orgs expire.
+What differs from a scratch org:
+
+- **Person Accounts** are switched on by hand in Setup (one-way, owner's decision). The org needs a business Account
+  record type first, and the PersonAccount record type isn't visible to anyone by default: tests failed (106 of 148)
+  until `VoltEdge_Admin` listed `PersonAccount.PersonAccount`. Scratch orgs have the feature too, so it stays in source.
+- **No `FeedItem.RypplePost` quick action** in Developer Edition. It was removed from the Account and Contact layouts
+  (unused here; it only came from the retrieved defaults).
+- **Experience sites need their template routes.** A deployed ExperienceBundle fails without the Enablement/Quip
+  routes the template adds. Steps used: create both sites with `sf community create`, retrieve them, add the template's
+  extra routes and views to a deploy-only copy of our bundles (with `appPageId` pointed at our app page), deploy.
+  This copy is not in source: scratch orgs don't need it.
+- **5 MB data storage**: seed and demo data fit easily (10 customers, 15 assets, 8 claims).
+- Setup after deploy: `seed.apex`, `demo-claims.apex`, `portal/1-3`, `schedule-jobs.apex`, then 148/148 tests, 93%.
+
+**Read-only demo user.** Profile "Read Only" plus a new `VoltEdge_Read_Only` permission set (derived from Service
+Manager): read and View All on every VoltEdge object and on Account, Contact and Asset; no create, edit or delete;
+fields read-only; no ERP principal (stock checks fail and are logged). Platform events can't take View All, so
+`Work_Order_Update__e` is read only. Console writes use `update as user`, so they are refused for this user.
+Checked with `UserRecordAccess` on a sample record of each object: read everywhere, edit and delete nowhere.
