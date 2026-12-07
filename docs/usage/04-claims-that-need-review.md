@@ -5,12 +5,12 @@ support agent.
 
 ## Rejected automatically, with a reason
 
-| Situation                                                                                                                                     | Result                        | Customer sees                                                                                   |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------- |
-| The serial number isn't on one of the customer's appliances                                                                                   | Rejected, **Invalid Serial**  | Rejection email                                                                                 |
-| An open claim on the same appliance within the last 30 days (also counts claims the customer can't see, and a second claim in the same batch) | Rejected, **Duplicate**       | Rejection email                                                                                 |
-| Warranty ended (washers 24 months, ACs and fridges 12 months from purchase)                                                                   | Rejected, **Out of Warranty** | Rejection email; a paid repair can be offered ([scenario 3](03-out-of-warranty-paid-repair.md)) |
-| Fault "Physical Damage" (excluded for every product family)                                                                                   | Rejected, **Excluded Fault**  | Rejection email                                                                                 |
+| Situation                                                                                                                                                    | Result                        | Customer sees                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| The serial number isn't on one of the customer's appliances                                                                                                  | Rejected, **Invalid Serial**  | Rejection email                                                                                 |
+| Another claim (not rejected) on the same appliance within the last 30 days (also counts claims the customer can't see, and a second claim in the same batch) | Rejected, **Duplicate**       | Rejection email                                                                                 |
+| Warranty ended (washers 24 months, ACs and fridges 12 months from purchase)                                                                                  | Rejected, **Out of Warranty** | Rejection email; a paid repair can be offered ([scenario 3](03-out-of-warranty-paid-repair.md)) |
+| Fault "Physical Damage" (excluded for every product family)                                                                                                  | Rejected, **Excluded Fault**  | Rejection email                                                                                 |
 
 A claim that was itself rejected doesn't block a corrected claim: the duplicate check only counts claims that weren't
 rejected.
