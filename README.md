@@ -117,7 +117,7 @@ Who it is for and what each persona can do: [docs/user-stories.md](docs/user-sto
 
 ## Key decisions
 
-Every feature with its implementation, the alternatives and why this one: [docs/feature-guide.md](docs/feature-guide.md).
+Why this application, and every feature with its implementation, the alternatives and why this one: [docs/features/](docs/features/README.md).
 Full log: [docs/decisions.md](docs/decisions.md). Interview-style write-ups of the hardest bugs: [docs/stories.md](docs/stories.md).
 
 - **Claim is a custom object, not Case.** Apex managed sharing with a custom row cause only exists on custom objects.
