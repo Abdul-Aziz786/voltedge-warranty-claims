@@ -13,6 +13,7 @@ Related docs: [user stories](../user-stories.md), [data model](../data-model.md)
 ## Start here
 
 - [Why this application](00-why-this-application.md): the business problem, what changes, why Salesforce.
+- [How it's used day to day](../usage/README.md): real scenarios, step by step.
 
 ## Features
 
