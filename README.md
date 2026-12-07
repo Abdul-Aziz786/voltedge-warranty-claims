@@ -117,6 +117,7 @@ Who it is for and what each persona can do: [docs/user-stories.md](docs/user-sto
 
 ## Key decisions
 
+Every feature with its implementation, the alternatives and why this one: [docs/feature-guide.md](docs/feature-guide.md).
 Full log: [docs/decisions.md](docs/decisions.md). Interview-style write-ups of the hardest bugs: [docs/stories.md](docs/stories.md).
 
 - **Claim is a custom object, not Case.** Apex managed sharing with a custom row cause only exists on custom objects.
@@ -205,13 +206,13 @@ Prerequisites: Salesforce CLI, a Dev Hub org (`sf org login web --set-default-de
 
 ## Project layout
 
-| Path                                    | What                                                                 |
-| --------------------------------------- | -------------------------------------------------------------------- |
-| `force-app/main/default/classes`        | Apex services, controllers, batches, queueables and their tests      |
-| `force-app/main/default/lwc`            | Dispatch console (4 components) and customer portal components (3)   |
-| `force-app/main/default/flows`          | Reimbursement auto-approve and submit, paid repair quote screen flow |
-| `force-app/main/default/customMetadata` | Warranty rules, SLA settings per priority, app settings              |
-| `supabase/`                             | ERP schema migrations, seed data, `sync-shipments` Edge Function     |
-| `scripts/apex/`                         | Seed, demo data, portal setup, job scheduling, share backfill        |
-| `docs/`                                 | User stories, data model, design decisions, interview stories        |
-| `ROADMAP.md`                            | Phase-by-phase plan and status                                       |
+| Path                                    | What                                                                  |
+| --------------------------------------- | --------------------------------------------------------------------- |
+| `force-app/main/default/classes`        | Apex services, controllers, batches, queueables and their tests       |
+| `force-app/main/default/lwc`            | Dispatch console (4 components) and customer portal components (3)    |
+| `force-app/main/default/flows`          | Reimbursement auto-approve and submit, paid repair quote screen flow  |
+| `force-app/main/default/customMetadata` | Warranty rules, SLA settings per priority, app settings               |
+| `supabase/`                             | ERP schema migrations, seed data, `sync-shipments` Edge Function      |
+| `scripts/apex/`                         | Seed, demo data, portal setup, job scheduling, share backfill         |
+| `docs/`                                 | User stories, feature guide, data model, decisions, interview stories |
+| `ROADMAP.md`                            | Phase-by-phase plan and status                                        |
