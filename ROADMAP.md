@@ -11,10 +11,10 @@ Each phase ends with: code merged via PR, tests passing in CI, and one "intervie
 
 - [x] SFDX project skeleton, git repo
 - [x] Enable Dev Hub in a Developer Edition org, `sf org login web --set-default-dev-hub --alias devhub`
-- [ ] Create GitHub repo, push `main`, protect branch (PR required)
+- [x] Public GitHub repo, all branches pushed. No branch protection (owner's choice); feature branches merged by fast-forward, CI runs on PRs and on demand
 - [x] Create scratch org: `sf org create scratch -f config/project-scratch-def.json -a voltedge -d -y 30`
 - [x] Supabase project "VoltEdge ERP" (ref `fmgugqojazihfeqmfbvy`, ap-south-1) — tables come in Phase 5
-- [ ] Write user stories + ERD in `docs/` (draw.io or Lucid)
+- [x] User stories in `docs/user-stories.md`; ERD as Mermaid in `README.md` and `docs/data-model.md`
 
 ## Phase 1 — Data model & security (Week 2)
 

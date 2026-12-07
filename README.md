@@ -113,6 +113,8 @@ erDiagram
 
 Fields, sharing model and the reasons behind the relationships: [docs/data-model.md](docs/data-model.md).
 
+Who it is for and what each persona can do: [docs/user-stories.md](docs/user-stories.md).
+
 ## Key decisions
 
 Full log: [docs/decisions.md](docs/decisions.md). Interview-style write-ups of the hardest bugs: [docs/stories.md](docs/stories.md).
@@ -211,5 +213,5 @@ Prerequisites: Salesforce CLI, a Dev Hub org (`sf org login web --set-default-de
 | `force-app/main/default/customMetadata` | Warranty rules, SLA settings per priority, app settings              |
 | `supabase/`                             | ERP schema migrations, seed data, `sync-shipments` Edge Function     |
 | `scripts/apex/`                         | Seed, demo data, portal setup, job scheduling, share backfill        |
-| `docs/`                                 | Data model, design decisions, interview stories                      |
+| `docs/`                                 | User stories, data model, design decisions, interview stories        |
 | `ROADMAP.md`                            | Phase-by-phase plan and status                                       |
